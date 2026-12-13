@@ -6,17 +6,20 @@
     --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
     --tc-black: #0B0B0D;
     --tc-charcoal: #141418;
-    --tc-gold: #C8A24B;
-    --tc-gold-bright: #E2C376;
-    --tc-ivory: #FAF9F6;
+    --tc-red: #991B1B;
+    --tc-red-deep: #7F1D1D;
+    --tc-red-bright: #B91C1C;
+    --tc-yellow: #FACC15;
+    --tc-yellow-bright: #FDE047;
+    --tc-ivory: #FFFBEB;
     --tc-white: #FFFFFF;
-    --tc-border: #E5E0D5;
+    --tc-border: #FDE047;
   }
 
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    background-color: var(--tc-ivory);
+    background-color: var(--tc-red);
     color: var(--tc-black);
   }
 

@@ -21,6 +21,10 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({visible, onDismiss}) 
     return () => window.clearTimeout(timer);
   }, [visible, onDismiss]);
 
+  const parts = settings.brandName.trim().split(/\s+/);
+  const firstWord = parts[0] || settings.brandName;
+  const restWords = parts.slice(1).join(' ');
+
   return (
     <AnimatePresence>
       {visible && (
@@ -28,7 +32,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({visible, onDismiss}) 
           initial={{opacity: 1}}
           exit={{opacity: 0}}
           transition={{duration: 0.35, ease: [0.16, 1, 0.3, 1]}}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0B0B0D] px-6 text-center text-[#FAF9F6]"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-[#B91C1C] via-[#991B1B] to-[#7F1D1D] px-6 text-center text-[#FFFBEB]"
           role="dialog"
           aria-label="TRENDY COLLECTION Splash Screen"
         >
@@ -38,28 +42,31 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({visible, onDismiss}) 
             transition={{duration: 0.45, ease: [0.16, 1, 0.3, 1]}}
             className="flex max-w-md flex-col items-center"
           >
-            <div className="mb-6 rounded-xl border border-[#C8A24B]/40 bg-[#FAF9F6] p-3">
+            <div className="mb-6 rounded-xl border-2 border-[#0B0B0D] bg-[#7F1D1D] p-3 shadow-2xl ring-2 ring-[#FACC15]">
               <BrandLogo variant="splash" />
             </div>
 
-            <h2 className="font-display text-3xl font-bold tracking-[0.14em] text-[#E2C376] uppercase sm:text-4xl">
-              {settings.brandName}
+            <h2 className="inline-flex flex-wrap items-center justify-center gap-2 rounded-lg border-2 border-[#0B0B0D] bg-[#FACC15] px-4 py-2 font-display text-2xl font-bold tracking-[0.1em] uppercase shadow-lg sm:text-3xl">
+              <span className="rounded bg-[#0B0B0D] px-2.5 py-0.5 text-[#FDE047]">
+                {firstWord}
+              </span>
+              {restWords && <span className="text-[#0B0B0D]">{restWords}</span>}
             </h2>
 
-            <div className="my-3 h-px w-28 bg-[#C8A24B]/70" />
+            <div className="my-4 h-px w-32 bg-[#FACC15]" />
 
-            <p className="text-sm font-medium leading-relaxed text-[#D6D0C4] sm:text-base">
+            <p className="text-sm font-medium leading-relaxed text-[#FEF9C3] sm:text-base">
               {lang === 'mr' ? settings.taglineMr : settings.taglineEn}
             </p>
 
-            <p className="mt-3 text-xs font-semibold tracking-wider text-[#C8A24B] tabular-nums">
+            <p className="mt-3 text-xs font-bold tracking-wider text-[#FDE047] tabular-nums">
               {t('संपर्क', 'Contact')} : {settings.contactPhone}
             </p>
 
             <button
               type="button"
               onClick={onDismiss}
-              className="mt-8 rounded-md border border-[#C8A24B]/45 bg-[#141418] px-6 py-2 text-xs font-semibold tracking-wider text-[#E2C376] uppercase transition-colors hover:bg-[#C8A24B] hover:text-[#0B0B0D] cursor-pointer"
+              className="mt-8 rounded-md border-2 border-[#FACC15] bg-[#0B0B0D] px-6 py-2.5 text-xs font-bold tracking-wider text-[#FDE047] uppercase transition-colors hover:bg-[#FACC15] hover:text-[#0B0B0D] cursor-pointer"
             >
               {t('बुटीकमध्ये प्रवेश करा · Enter Store', 'Enter Boutique')}
             </button>

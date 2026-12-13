@@ -59,19 +59,19 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({onNavigate}) => {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-col items-start justify-between gap-6 border-b border-[#E5E0D5] pb-8 md:flex-row md:items-center">
+      <div className="flex flex-col items-start justify-between gap-6 border-b border-[#FACC15]/45 pb-8 md:flex-row md:items-center">
         <div className="flex items-center gap-4">
-          <div className="rounded-lg border border-[#C8A24B]/35 bg-white p-2.5">
+          <div className="rounded-lg border-2 border-[#0B0B0D] bg-[#7F1D1D] p-2.5 ring-1 ring-[#FACC15]">
             <BrandLogo variant="page" />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#9A7828]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#FDE047]">
               {settings.brandName} · {t('ऑर्डर ट्रॅकिंग', 'Order Tracking')}
             </p>
-            <h1 className="mt-1 font-display text-3xl font-bold text-[#0B0B0D]">
+            <h1 className="mt-1 font-display text-3xl font-bold text-white">
               {t('माझ्या ऑर्डर्स (My Orders)', 'My Orders')}
             </h1>
-            <p className="mt-1 text-sm text-[#5E584D]">
+            <p className="mt-1 text-sm text-[#FEF9C3]">
               {t(
                 'तुमच्या ऑर्डरची स्थिती, मापे, कुरिअर तपशील व पेमेंट माहिती येथे पहा.',
                 'Track your boutique orders, selected measurements, courier status, and payment summary.',
@@ -83,7 +83,7 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({onNavigate}) => {
         <button
           type="button"
           onClick={() => onNavigate('shop')}
-          className="inline-flex items-center gap-2 rounded-md bg-[#0B0B0D] px-5 py-2.5 text-sm font-semibold text-[#E2C376] hover:bg-[#1E1E24] whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-md border border-[#0B0B0D] bg-[#FACC15] px-5 py-2.5 text-sm font-bold text-[#0B0B0D] hover:bg-[#FDE047] whitespace-nowrap shrink-0 cursor-pointer"
         >
           <span>{t('नवीन खरेदी करा', 'Shop Collections')}</span>
           <ArrowRight className="h-4 w-4" />
@@ -91,15 +91,15 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({onNavigate}) => {
       </div>
 
       {!user?.emailVerified && (
-        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-xl border border-[#C8A24B]/35 bg-white p-5 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB] p-5 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-sm font-semibold text-[#0B0B0D]">
+            <h2 className="text-sm font-bold text-[#0B0B0D]">
               {t(
                 'सर्व उपकरणांवर ऑनलाइन सिंक व कुरिअर ट्रॅकिंगसाठी Google लॉगिन करा',
                 'Sign in with Google for Cloud Sync across Devices',
               )}
             </h2>
-            <p className="mt-0.5 text-xs text-[#5E584D]">
+            <p className="mt-0.5 text-xs text-[#4A3B2C]">
               {t(
                 'लॉगिन केल्यास अ‍ॅडमिनकडून ऑर्डर स्वीकारताच व पाठवताच तुम्हाला येथे थेट अपडेट दिसेल.',
                 'Your orders sync live across mobile and desktop when signed in.',
@@ -110,7 +110,7 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({onNavigate}) => {
             type="button"
             disabled={signingIn}
             onClick={() => void handleCustomerSignIn()}
-            className="inline-flex items-center gap-2 rounded-md bg-[#C8A24B] px-4 py-2 text-xs font-semibold text-[#0B0B0D] hover:bg-[#E2C376] disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-md bg-[#0B0B0D] px-4 py-2 text-xs font-bold text-[#FDE047] hover:bg-[#1E1E24] disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <LogIn className="h-3.5 w-3.5" />
             <span>{signingIn ? t('लॉगिन होत आहे...', 'Signing in...') : t('Google ने लॉगिन करा', 'Sign in with Google')}</span>
@@ -119,12 +119,12 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({onNavigate}) => {
       )}
 
       {orders.length === 0 ? (
-        <div className="mt-10 rounded-xl border border-[#E5E0D5] bg-white p-12 text-center">
-          <Package className="mx-auto h-10 w-10 text-[#C8A24B]" />
+        <div className="mt-10 rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB] p-12 text-center">
+          <Package className="mx-auto h-10 w-10 text-[#991B1B]" />
           <h2 className="mt-3 font-display text-xl font-bold text-[#0B0B0D]">
             {t('तुम्ही अद्याप कोणतीही ऑर्डर नोंदवलेली नाही', 'No Orders Placed Yet')}
           </h2>
-          <p className="mt-1 text-sm text-[#5E584D]">
+          <p className="mt-1 text-sm text-[#4A3B2C]">
             {t(
               'साधे, कटोरी, प्रिन्सेस कट, डिझायनर ब्लाऊज, ब्लाऊज पीस किंवा परकर निवडून ऑर्डर नोंदवा.',
               'Browse our boutique categories and place your order with custom measurements.',
@@ -133,7 +133,7 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({onNavigate}) => {
           <button
             type="button"
             onClick={() => onNavigate('shop')}
-            className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#0B0B0D] px-5 py-2.5 text-sm font-semibold text-[#E2C376] cursor-pointer"
+            className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#0B0B0D] px-5 py-2.5 text-sm font-bold text-[#FDE047] cursor-pointer"
           >
             <span>{t('कलेक्शन पहा', 'Explore Collections')}</span>
             <ArrowRight className="h-4 w-4" />
@@ -152,7 +152,7 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({onNavigate}) => {
             return (
               <article
                 key={order.id}
-                className="rounded-xl border border-[#E5E0D5] bg-white p-5 sm:p-6"
+                className="rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB] p-5 sm:p-6"
               >
                 <div className="flex flex-col justify-between gap-3 border-b border-[#E5E0D5] pb-4 sm:flex-row sm:items-center">
                   <div>

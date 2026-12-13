@@ -57,19 +57,19 @@ export const ContactPage: React.FC<ContactPageProps> = ({onPreviewSplash}) => {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-col items-start justify-between gap-6 border-b border-[#E5E0D5] pb-8 md:flex-row md:items-center">
+      <div className="flex flex-col items-start justify-between gap-6 border-b border-[#FACC15]/45 pb-8 md:flex-row md:items-center">
         <div className="flex items-center gap-5">
-          <div className="rounded-lg border border-[#C8A24B]/35 bg-white p-3">
+          <div className="rounded-lg border-2 border-[#0B0B0D] bg-[#7F1D1D] p-3 ring-1 ring-[#FACC15]">
             <BrandLogo variant="page" />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#9A7828]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#FDE047]">
               {t('संपर्क व चौकशी · Contact', 'Contact Boutique')}
             </p>
-            <h1 className="mt-1 font-display text-3xl font-bold text-[#0B0B0D]">
+            <h1 className="mt-1 inline-flex flex-wrap items-center gap-2 rounded border border-[#0B0B0D] bg-[#FACC15] px-3 py-1 font-display text-2xl font-bold text-[#0B0B0D] sm:text-3xl">
               {settings.brandName}
             </h1>
-            <p className="mt-1 text-sm font-medium text-[#5E584D]">
+            <p className="mt-2 text-sm font-medium text-[#FEF9C3]">
               {lang === 'mr' ? settings.taglineMr : settings.taglineEn}
             </p>
           </div>
@@ -78,7 +78,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({onPreviewSplash}) => {
         <div className="flex flex-wrap gap-3">
           <a
             href={`tel:+91${settings.contactPhone}`}
-            className="inline-flex items-center gap-2 rounded-md bg-[#0B0B0D] px-5 py-2.5 text-sm font-semibold text-[#E2C376] hover:bg-[#1E1E24] tabular-nums whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 rounded-md border border-[#FACC15] bg-[#0B0B0D] px-5 py-2.5 text-sm font-bold text-[#FDE047] hover:bg-[#1E1E24] tabular-nums whitespace-nowrap shrink-0"
           >
             <Phone className="h-4 w-4" />
             <span>{t('कॉल करा', 'Call')}: {settings.contactPhone}</span>
@@ -87,7 +87,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({onPreviewSplash}) => {
             href={whatsappDirectUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-md bg-[#C8A24B] px-5 py-2.5 text-sm font-semibold text-[#0B0B0D] hover:bg-[#E2C376] whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 rounded-md border border-[#0B0B0D] bg-[#FACC15] px-5 py-2.5 text-sm font-bold text-[#0B0B0D] hover:bg-[#FDE047] whitespace-nowrap shrink-0"
           >
             <MessageSquare className="h-4 w-4" />
             <span>{t('WhatsApp मेसेज', 'WhatsApp Chat')}</span>
@@ -97,18 +97,18 @@ export const ContactPage: React.FC<ContactPageProps> = ({onPreviewSplash}) => {
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-5">
-          <div className="rounded-xl border border-[#E5E0D5] bg-white p-6 space-y-4 text-sm">
+          <div className="rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB] p-6 space-y-4 text-sm">
             <h2 className="font-display text-xl font-bold text-[#0B0B0D]">
               {t('बुटीक संपर्क माहिती', 'Boutique Contact Details')}
             </h2>
 
             <div className="flex items-start gap-3">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#C8A24B]" />
+              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#991B1B]" />
               <div>
                 <p className="text-xs text-[#5E584D]">{t('मोबाईल व WhatsApp क्रमांक', 'Phone & WhatsApp')}</p>
                 <a
                   href={`tel:+91${settings.contactPhone}`}
-                  className="mt-0.5 block text-lg font-bold text-[#0B0B0D] hover:text-[#9A7828] tabular-nums"
+                  className="mt-0.5 block text-lg font-bold text-[#0B0B0D] hover:text-[#991B1B] tabular-nums"
                 >
                   {settings.contactPhone}
                 </a>
@@ -117,7 +117,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({onPreviewSplash}) => {
 
             {settings.email && (
               <div className="flex items-start gap-3 border-t border-[#E5E0D5] pt-4">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#C8A24B]" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#991B1B]" />
                 <div>
                   <p className="text-xs text-[#5E584D]">{t('ईमेल', 'Email')}</p>
                   <p className="mt-0.5 font-medium text-[#0B0B0D]">{settings.email}</p>
@@ -126,7 +126,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({onPreviewSplash}) => {
             )}
 
             <div className="flex items-start gap-3 border-t border-[#E5E0D5] pt-4">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C8A24B]" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#991B1B]" />
               <div>
                 <p className="text-xs text-[#5E584D]">{t('पत्ता', 'Address')}</p>
                 <p className="mt-0.5 font-medium text-[#0B0B0D]">
@@ -136,7 +136,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({onPreviewSplash}) => {
             </div>
 
             <div className="flex items-start gap-3 border-t border-[#E5E0D5] pt-4">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#C8A24B]" />
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#991B1B]" />
               <div>
                 <p className="text-xs text-[#5E584D]">{t('वेळ', 'Boutique Hours')}</p>
                 <p className="mt-0.5 font-medium text-[#0B0B0D]">
@@ -146,17 +146,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({onPreviewSplash}) => {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#C8A24B]/35 bg-[#0B0B0D] p-6 text-[#FAF9F6]">
+          <div className="rounded-xl border-2 border-[#FACC15] bg-[#0B0B0D] p-6 text-[#FFFBEB]">
             <div className="flex items-center gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-[#C8A24B]/40 bg-[#FAF9F6] p-1.5">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-[#FACC15] bg-[#7F1D1D] p-1.5">
                 <BrandLogo variant="icon" />
               </div>
               <div>
-                <div className="flex items-center gap-1.5 text-xs text-[#C8A24B]">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#FACC15]">
                   <Smartphone className="h-3.5 w-3.5" />
                   <span>Android PWA & Drive Setup</span>
                 </div>
-                <h3 className="mt-1 font-display text-lg font-bold text-white">
+                <h3 className="mt-1 font-display text-lg font-bold text-[#FDE047]">
                   {t('मोबाईल अ‍ॅप डाउनलोड / इन्स्टॉल', 'Install Mobile App')}
                 </h3>
               </div>
@@ -205,7 +205,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({onPreviewSplash}) => {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="rounded-xl border border-[#E5E0D5] bg-white p-6 sm:p-8">
+          <div className="rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB] p-6 sm:p-8">
             <h2 className="font-display text-2xl font-bold text-[#0B0B0D]">
               {t('संदेश पाठवा · Quick Inquiry', 'Send Quick Inquiry')}
             </h2>
@@ -342,7 +342,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({onPreviewSplash}) => {
 
                 <button
                   type="submit"
-                  className="w-full rounded-md bg-[#0B0B0D] py-2.5 text-sm font-semibold text-[#E2C376] transition-colors hover:bg-[#1E1E24] cursor-pointer"
+                  className="w-full rounded-md bg-[#0B0B0D] py-2.5 text-sm font-bold text-[#FDE047] transition-colors hover:bg-[#1E1E24] cursor-pointer"
                 >
                   {t('चौकशी पाठवा', 'Prepare Inquiry Message')}
                 </button>

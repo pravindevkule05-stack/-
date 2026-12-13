@@ -25,8 +25,8 @@ export default defineConfig(() => {
           short_name: 'TRENDY',
           description:
             'TRENDY COLLECTION — Luxury Boutique for Blouses, Parkar, New & Special Collections with Offline PWA & Online Sync.',
-          theme_color: '#0B0B0D',
-          background_color: '#FAF9F6',
+          theme_color: '#991B1B',
+          background_color: '#991B1B',
           display: 'standalone',
           start_url: '/',
           scope: '/',

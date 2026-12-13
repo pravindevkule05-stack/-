@@ -21,8 +21,8 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
   if (isInstalled) {
     return (
-      <div className="inline-flex items-center gap-2 text-xs font-medium text-[#E2C376]">
-        <CheckCircle2 className="h-4 w-4 text-[#C8A24B]" />
+      <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#FDE047]">
+        <CheckCircle2 className="h-4 w-4 text-[#FACC15]" />
         <span>{t('PWA अ‍ॅप इन्स्टॉल आहे', 'App Installed')}</span>
       </div>
     );
@@ -39,8 +39,8 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
   const buttonClasses =
     variant === 'primary'
-      ? 'inline-flex items-center justify-center gap-2 rounded-md bg-[#C8A24B] px-4 py-2 text-xs font-semibold text-[#0B0B0D] transition-colors hover:bg-[#E2C376] whitespace-nowrap shrink-0 cursor-pointer'
-      : 'inline-flex items-center justify-center gap-2 rounded-md border border-[#C8A24B]/45 bg-white px-4 py-2 text-xs font-semibold text-[#0B0B0D] transition-colors hover:bg-[#FAF9F6] whitespace-nowrap shrink-0 cursor-pointer';
+      ? 'inline-flex items-center justify-center gap-2 rounded-md border border-[#0B0B0D] bg-[#FACC15] px-4 py-2 text-xs font-bold text-[#0B0B0D] transition-colors hover:bg-[#FDE047] whitespace-nowrap shrink-0 cursor-pointer'
+      : 'inline-flex items-center justify-center gap-2 rounded-md border border-[#FACC15] bg-[#FFFBEB] px-4 py-2 text-xs font-semibold text-[#0B0B0D] transition-colors hover:bg-[#FEF08A] whitespace-nowrap shrink-0 cursor-pointer';
 
   return (
     <>
@@ -56,7 +56,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           aria-modal="true"
           aria-labelledby="pwa-guide-title"
         >
-          <div className="w-full max-w-md rounded-xl border border-[#C8A24B]/40 bg-[#FAF9F6] p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB] p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
                 <BrandLogo variant="icon" />
@@ -132,7 +132,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             <button
               type="button"
               onClick={() => setShowGuide(false)}
-              className="mt-5 w-full rounded-md bg-[#0B0B0D] py-2.5 text-sm font-semibold text-[#E2C376] hover:bg-[#1E1E24] cursor-pointer"
+              className="mt-5 w-full rounded-md bg-[#0B0B0D] py-2.5 text-sm font-bold text-[#FDE047] hover:bg-[#1E1E24] cursor-pointer"
             >
               {t('समजले / बंद करा', 'Got it')}
             </button>

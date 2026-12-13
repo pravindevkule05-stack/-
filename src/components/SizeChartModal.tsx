@@ -24,10 +24,10 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({open, onClose}) =
       aria-modal="true"
       aria-labelledby="size-chart-title"
     >
-      <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-xl border border-[#C8A24B]/40 bg-[#FAF9F6] p-6 shadow-2xl">
+      <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB] p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-[#E5E0D5] pb-4">
           <div className="flex items-center gap-3">
-            <Ruler className="h-5 w-5 text-[#C8A24B]" />
+            <Ruler className="h-5 w-5 text-[#991B1B]" />
             <div>
               <h3 id="size-chart-title" className="font-display text-2xl font-bold text-[#0B0B0D]">
                 {t('साईझ व माप तक्ता (XS ते XXL)', 'Size & Measurement Guide (XS – XXL)')}
@@ -50,12 +50,12 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({open, onClose}) =
           </button>
         </div>
 
-        <div className="mt-4 inline-flex rounded-lg bg-[#EAE6DC] p-1">
+        <div className="mt-4 inline-flex rounded-lg bg-[#FEF08A]/50 p-1 border border-[#FACC15]">
           <button
             type="button"
             onClick={() => setTab('blouse')}
-            className={`rounded-md px-4 py-1.5 text-xs font-semibold cursor-pointer ${
-              tab === 'blouse' ? 'bg-[#0B0B0D] text-[#E2C376]' : 'text-[#4A463D]'
+            className={`rounded-md px-4 py-1.5 text-xs font-bold cursor-pointer ${
+              tab === 'blouse' ? 'bg-[#0B0B0D] text-[#FDE047]' : 'text-[#0B0B0D]'
             }`}
           >
             {t('ब्लाऊज मापे (Blouse)', 'Blouse Measurements')}
@@ -63,19 +63,19 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({open, onClose}) =
           <button
             type="button"
             onClick={() => setTab('parkar')}
-            className={`rounded-md px-4 py-1.5 text-xs font-semibold cursor-pointer ${
-              tab === 'parkar' ? 'bg-[#0B0B0D] text-[#E2C376]' : 'text-[#4A463D]'
+            className={`rounded-md px-4 py-1.5 text-xs font-bold cursor-pointer ${
+              tab === 'parkar' ? 'bg-[#0B0B0D] text-[#FDE047]' : 'text-[#0B0B0D]'
             }`}
           >
             {t('परकर मापे (Parkar)', 'Parkar Measurements')}
           </button>
         </div>
 
-        <div className="mt-4 overflow-x-auto rounded-lg border border-[#E5E0D5] bg-white">
+        <div className="mt-4 overflow-x-auto rounded-lg border-2 border-[#FACC15] bg-white">
           {tab === 'blouse' ? (
             <table className="w-full text-left text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-[#E5E0D5] bg-[#0B0B0D] text-[#E2C376]">
+                <tr className="border-b border-[#FACC15] bg-[#7F1D1D] text-[#FDE047]">
                   <th className="px-3 py-2.5 font-semibold">Size</th>
                   <th className="px-3 py-2.5 font-semibold">{t('छाती', 'Chest')}</th>
                   <th className="px-3 py-2.5 font-semibold">{t('कंबर', 'Waist')}</th>
@@ -109,7 +109,7 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({open, onClose}) =
           ) : (
             <table className="w-full text-left text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-[#E5E0D5] bg-[#0B0B0D] text-[#E2C376]">
+                <tr className="border-b border-[#FACC15] bg-[#7F1D1D] text-[#FDE047]">
                   <th className="px-3 py-2.5 font-semibold">Size</th>
                   <th className="px-3 py-2.5 font-semibold">{t('कंबर', 'Waist')}</th>
                   <th className="px-3 py-2.5 font-semibold">{t('लांबी', 'Length')}</th>

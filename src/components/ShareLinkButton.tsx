@@ -76,9 +76,9 @@ export const ShareLinkButton: React.FC<ShareLinkButtonProps> = ({variant = 'inli
 
   if (variant === 'card') {
     return (
-      <div className="rounded-xl border border-[#E5E0D5] bg-white p-6">
-        <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#9A7828]">
-          <Share2 className="h-3.5 w-3.5 text-[#C8A24B]" />
+      <div className="rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB] p-6">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#991B1B]">
+          <Share2 className="h-3.5 w-3.5 text-[#991B1B]" />
           <span>{t('वेबसाइट, अँड्रॉइड व गुगल ड्राईव्ह लिंक', 'Store, Android & Drive Links')}</span>
         </div>
         <h3 className="mt-1.5 font-display text-lg font-bold text-[#0B0B0D]">
@@ -177,7 +177,7 @@ export const ShareLinkButton: React.FC<ShareLinkButtonProps> = ({variant = 'inli
             href={whatsappShareUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-md bg-[#C8A24B] px-4 py-2 text-xs font-semibold text-[#0B0B0D] hover:bg-[#E2C376] whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 rounded-md border border-[#0B0B0D] bg-[#FACC15] px-4 py-2 text-xs font-bold text-[#0B0B0D] hover:bg-[#FDE047] whitespace-nowrap shrink-0"
           >
             <MessageCircle className="h-3.5 w-3.5" />
             <span>{t('WhatsApp ऑटो मेसेज शेअर', 'Share on WhatsApp')}</span>
@@ -209,24 +209,24 @@ export const ShareLinkButton: React.FC<ShareLinkButtonProps> = ({variant = 'inli
         href={whatsappShareUrl}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex items-center gap-1.5 rounded-md border border-[#C8A24B]/45 bg-[#141418] px-3 py-1.5 text-xs font-medium text-[#E2C376] hover:border-[#E2C376] whitespace-nowrap shrink-0"
+        className="inline-flex items-center gap-1.5 rounded-md border border-[#FACC15] bg-[#0B0B0D] px-3 py-1.5 text-xs font-semibold text-[#FDE047] hover:bg-[#FACC15] hover:text-[#0B0B0D] whitespace-nowrap shrink-0"
       >
-        <MessageCircle className="h-3.5 w-3.5 text-[#C8A24B]" />
+        <MessageCircle className="h-3.5 w-3.5" />
         <span>{t('WhatsApp शेअर', 'WhatsApp Share')}</span>
       </a>
       <button
         type="button"
         onClick={() => void copyText(androidUrl, 'android')}
-        className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#141418] px-3 py-1.5 text-xs font-medium text-[#FAF9F6] hover:border-[#C8A24B]/50 whitespace-nowrap shrink-0 cursor-pointer"
+        className="inline-flex items-center gap-1.5 rounded-md border border-[#FACC15]/45 bg-[#991B1B] px-3 py-1.5 text-xs font-medium text-[#FEF9C3] hover:border-[#FDE047] whitespace-nowrap shrink-0 cursor-pointer"
       >
         {copiedKey === 'android' ? (
           <>
-            <Check className="h-3.5 w-3.5 text-[#E2C376]" />
+            <Check className="h-3.5 w-3.5 text-[#FDE047]" />
             <span>{t('लिंक कॉपी झाली!', 'Link Copied!')}</span>
           </>
         ) : (
           <>
-            <Smartphone className="h-3.5 w-3.5 text-[#C8A24B]" />
+            <Smartphone className="h-3.5 w-3.5 text-[#FDE047]" />
             <span>{t('अँड्रॉइड लिंक कॉपी', 'Copy Android Link')}</span>
           </>
         )}
@@ -236,7 +236,7 @@ export const ShareLinkButton: React.FC<ShareLinkButtonProps> = ({variant = 'inli
           href={driveUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#141418] px-3 py-1.5 text-xs font-medium text-[#E2C376] hover:border-[#C8A24B]/50 whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-md border border-[#FACC15]/45 bg-[#0B0B0D] px-3 py-1.5 text-xs font-medium text-[#FDE047] hover:border-[#FDE047] whitespace-nowrap shrink-0"
         >
           <HardDrive className="h-3.5 w-3.5" />
           <span>{t('गुगल ड्राईव्ह', 'Google Drive')}</span>

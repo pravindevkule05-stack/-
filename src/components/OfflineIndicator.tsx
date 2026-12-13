@@ -30,11 +30,11 @@ export const OfflineIndicator: React.FC<OfflineIndicatorProps> = ({syncing = fal
   return (
     <div
       role="status"
-      className="fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-md border border-[#C8A24B]/50 bg-[#0B0B0D] px-3.5 py-2 text-xs font-medium text-[#FAF9F6] shadow-lg"
+      className="fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-md border-2 border-[#FACC15] bg-[#0B0B0D] px-3.5 py-2 text-xs font-medium text-[#FEF9C3] shadow-lg"
     >
       {!isOnline ? (
         <>
-          <WifiOff className="h-3.5 w-3.5 text-[#E2C376]" />
+          <WifiOff className="h-3.5 w-3.5 text-[#FDE047]" />
           <span>
             {t(
               'ऑफलाइन मोड — सेव्ह केलेला डेटा दिसत आहे (ऑनलाइन होताच सिंक होईल)',
@@ -44,7 +44,7 @@ export const OfflineIndicator: React.FC<OfflineIndicatorProps> = ({syncing = fal
         </>
       ) : (
         <>
-          <RefreshCw className="h-3.5 w-3.5 animate-spin text-[#E2C376]" />
+          <RefreshCw className="h-3.5 w-3.5 animate-spin text-[#FDE047]" />
           <span>{t('ऑनलाइन सिंक सुरू आहे...', 'Syncing changes online...')}</span>
         </>
       )}

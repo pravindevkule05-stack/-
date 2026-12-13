@@ -110,10 +110,10 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
       aria-modal="true"
       aria-labelledby="admin-modal-title"
     >
-      <div className="w-full max-w-md rounded-xl border border-[#C8A24B]/45 bg-[#FAF9F6] p-6 shadow-2xl">
+      <div className="w-full max-w-md rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB] p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-[#E5E0D5] pb-4">
           <div className="flex items-center gap-2.5">
-            <ShieldCheck className="h-5 w-5 text-[#C8A24B]" />
+            <ShieldCheck className="h-5 w-5 text-[#991B1B]" />
             <div>
               <h3 id="admin-modal-title" className="font-display text-xl font-bold text-[#0B0B0D]">
                 {t('अ‍ॅडमिन नियंत्रण · Admin Access', 'Admin Control Access')}
@@ -165,7 +165,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                     handleClose();
                     onOpenAdminConsole();
                   }}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#0B0B0D] py-2.5 text-sm font-semibold text-[#E2C376] hover:bg-[#1E1E24] cursor-pointer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#0B0B0D] py-2.5 text-sm font-bold text-[#FDE047] hover:bg-[#1E1E24] cursor-pointer"
                 >
                   <LayoutDashboard className="h-4 w-4" />
                   <span>{t('संपूर्ण अ‍ॅडमिन डॅशबोर्ड उघडा', 'Open Full Admin Dashboard')}</span>
@@ -177,7 +177,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                     handleClose();
                     onOpenAddProduct();
                   }}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#C8A24B] py-2.5 text-sm font-semibold text-[#0B0B0D] hover:bg-[#E2C376] cursor-pointer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-[#0B0B0D] bg-[#FACC15] py-2.5 text-sm font-bold text-[#0B0B0D] hover:bg-[#FDE047] cursor-pointer"
                 >
                   <Camera className="h-4 w-4" />
                   <span>{t('नवीन प्रॉडक्ट व फोटो/व्हिडिओ जोडा', 'Add Product Photo / Video')}</span>
@@ -233,7 +233,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                   }}
                   className={`rounded-md py-1.5 transition-colors cursor-pointer ${
                     tab === 'login'
-                      ? 'bg-[#0B0B0D] text-[#E2C376]'
+                      ? 'bg-[#0B0B0D] text-[#FDE047]'
                       : 'text-[#5E584D] hover:text-[#0B0B0D]'
                   }`}
                 >
@@ -248,7 +248,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                   }}
                   className={`rounded-md py-1.5 transition-colors cursor-pointer ${
                     tab === 'setup'
-                      ? 'bg-[#0B0B0D] text-[#E2C376]'
+                      ? 'bg-[#0B0B0D] text-[#FDE047]'
                       : 'text-[#5E584D] hover:text-[#0B0B0D]'
                   }`}
                 >
@@ -263,7 +263,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                   }}
                   className={`rounded-md py-1.5 transition-colors cursor-pointer ${
                     tab === 'forgot'
-                      ? 'bg-[#0B0B0D] text-[#E2C376]'
+                      ? 'bg-[#0B0B0D] text-[#FDE047]'
                       : 'text-[#5E584D] hover:text-[#0B0B0D]'
                   }`}
                 >
@@ -332,7 +332,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#0B0B0D] py-2.5 text-sm font-semibold text-[#E2C376] hover:bg-[#1E1E24] disabled:opacity-60 cursor-pointer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#0B0B0D] py-2.5 text-sm font-bold text-[#FDE047] hover:bg-[#1E1E24] disabled:opacity-60 cursor-pointer"
                 >
                   {tab === 'login' && (
                     <span>{loading ? t('तपासत आहे...', 'Signing in...') : t('ईमेल व पासवर्डने लॉगिन करा', 'Sign In with Email')}</span>

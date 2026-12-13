@@ -29,15 +29,15 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({product, className 
 
   return (
     <div
-      className={`flex h-full w-full flex-col items-center justify-center bg-[#141418] p-6 text-center text-[#FAF9F6] ${className}`}
+      className={`flex h-full w-full flex-col items-center justify-center bg-[#7F1D1D] p-6 text-center text-[#FFFBEB] ${className}`}
     >
-      <div className="mb-3 h-10 w-10 rounded-full border border-[#C8A24B]/50 flex items-center justify-center">
-        <span className="font-display text-lg font-bold text-[#E2C376]">TC</span>
+      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#FACC15] bg-[#0B0B0D]">
+        <span className="font-display text-lg font-bold text-[#FDE047]">TC</span>
       </div>
-      <p className="font-display text-base font-semibold text-[#E2C376]">
+      <p className="font-display text-base font-bold text-[#FDE047]">
         {lang === 'mr' ? product.nameMr : product.nameEn || product.nameMr}
       </p>
-      <p className="mt-1 text-[11px] text-[#A9A295]">{product.fabric}</p>
+      <p className="mt-1 text-[11px] text-[#FEF9C3]">{product.fabric}</p>
     </div>
   );
 };

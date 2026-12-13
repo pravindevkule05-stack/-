@@ -270,10 +270,10 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
       aria-modal="true"
       aria-labelledby="add-product-title"
     >
-      <div className="max-h-[94vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#C8A24B]/45 bg-[#FAF9F6] p-5 sm:p-6 shadow-2xl">
-        <div className="flex items-start justify-between gap-4 border-b border-[#E5E0D5] pb-4">
+      <div className="max-h-[94vh] w-full max-w-2xl overflow-y-auto rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB] p-5 sm:p-6 shadow-2xl">
+        <div className="flex items-start justify-between gap-4 border-b border-[#FDE047]/60 pb-4">
           <div className="flex items-center gap-2.5">
-            <ImageIcon className="h-5 w-5 text-[#C8A24B]" />
+            <ImageIcon className="h-5 w-5 text-[#991B1B]" />
             <div>
               <h3 id="add-product-title" className="font-display text-xl font-bold text-[#0B0B0D]">
                 {productToEdit
@@ -307,8 +307,8 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
           )}
 
           {/* 1. Photo & Video Uploads */}
-          <div className="rounded-xl border border-[#E5E0D5] bg-white p-4 space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#9A7828]">
+          <div className="rounded-xl border border-[#FACC15] bg-white p-4 space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#991B1B]">
               १. {t('मूळ फोटो व व्हिडिओ अपलोड', 'Original Photos & Product Video')}
             </p>
 
@@ -321,7 +321,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   onChange={(e) => void handlePrimaryPhotoUpload(e)}
                   className="hidden"
                 />
-                <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#C8A24B]/60 bg-[#FAF9F6] p-3 text-center">
+                <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#991B1B]/50 bg-[#FFFBEB] p-3 text-center">
                   {primaryPreview ? (
                     <img
                       src={primaryPreview}
@@ -330,7 +330,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                     />
                   ) : (
                     <div className="flex h-28 flex-col items-center justify-center text-xs text-[#5E584D]">
-                      <ImageIcon className="mb-1.5 h-7 w-7 text-[#C8A24B]" />
+                      <ImageIcon className="mb-1.5 h-7 w-7 text-[#991B1B]" />
                       <span>{t('मुख्य प्रॉडक्ट फोटो *', 'Main Product Photo *')}</span>
                     </div>
                   )}
@@ -338,7 +338,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                     type="button"
                     disabled={uploadingMedia}
                     onClick={() => primaryFileRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 rounded-md bg-[#0B0B0D] px-3 py-1.5 text-xs font-semibold text-[#E2C376] hover:bg-[#1E1E24] disabled:opacity-60 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[#0B0B0D] px-3 py-1.5 text-xs font-semibold text-[#FDE047] hover:bg-[#1E1E24] disabled:opacity-60 cursor-pointer"
                   >
                     <Upload className="h-3.5 w-3.5" />
                     <span>
@@ -370,9 +370,9 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                       type="button"
                       disabled={uploadingMedia}
                       onClick={() => multiFileRef.current?.click()}
-                      className="inline-flex items-center gap-1 rounded-md border border-[#C8A24B]/50 bg-[#FAF9F6] px-2.5 py-1 text-xs font-semibold text-[#0B0B0D] hover:border-[#C8A24B] cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-md border border-[#FACC15] bg-[#FFFBEB] px-2.5 py-1 text-xs font-semibold text-[#0B0B0D] hover:bg-[#FDE047]/30 cursor-pointer"
                     >
-                      <Upload className="h-3 w-3 text-[#C8A24B]" />
+                      <Upload className="h-3 w-3 text-[#991B1B]" />
                       <span>{t('+ अनेक फोटो जोडा', '+ Add Photos')}</span>
                     </button>
                   </div>
@@ -385,7 +385,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                             {url ? (
                               <img src={url} alt="" className="h-full w-full object-cover" />
                             ) : (
-                              <div className="flex h-full items-center justify-center bg-[#141418] text-[10px] text-[#E2C376]">
+                              <div className="flex h-full items-center justify-center bg-[#0B0B0D] text-[10px] text-[#FDE047]">
                                 #{idx + 1}
                               </div>
                             )}
@@ -416,27 +416,27 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   />
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0B0B0D]">
-                      <Video className="h-3.5 w-3.5 text-[#C8A24B]" />
+                      <Video className="h-3.5 w-3.5 text-[#991B1B]" />
                       <span>{t('प्रॉडक्ट व्हिडिओ (मोबाईल / YouTube)', 'Product Video')}</span>
                     </span>
                     <button
                       type="button"
                       disabled={uploadingMedia}
                       onClick={() => videoFileRef.current?.click()}
-                      className="inline-flex items-center gap-1 rounded-md border border-[#E5E0D5] bg-white px-2.5 py-1 text-xs font-medium text-[#0B0B0D] hover:border-[#C8A24B] cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-md border border-[#E5E0D5] bg-white px-2.5 py-1 text-xs font-medium text-[#0B0B0D] hover:border-[#991B1B] cursor-pointer"
                     >
-                      <Upload className="h-3 w-3 text-[#C8A24B]" />
+                      <Upload className="h-3 w-3 text-[#991B1B]" />
                       <span>{videoRef ? t('व्हिडिओ अपलोड झाला ✓', 'Video Uploaded ✓') : t('व्हिडिओ अपलोड करा', 'Upload Video')}</span>
                     </button>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Youtube className="h-4 w-4 shrink-0 text-[#C8A24B]" />
+                    <Youtube className="h-4 w-4 shrink-0 text-[#991B1B]" />
                     <input
                       type="url"
                       value={youtubeUrl}
                       onChange={(e) => setYoutubeUrl(e.target.value)}
                       placeholder="https://youtube.com/watch?v=... किंवा Shorts लिंक"
-                      className="w-full rounded-md border border-[#E5E0D5] px-2.5 py-1.5 text-xs focus:border-[#C8A24B] focus:outline-none"
+                      className="w-full rounded-md border border-[#E5E0D5] px-2.5 py-1.5 text-xs focus:border-[#991B1B] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -581,7 +581,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   type="button"
                   onClick={() => setMeasurementType('blouse')}
                   className={`rounded px-2.5 py-1 font-semibold cursor-pointer ${
-                    measurementType === 'blouse' ? 'bg-[#0B0B0D] text-[#E2C376]' : 'text-[#5E584D]'
+                    measurementType === 'blouse' ? 'bg-[#0B0B0D] text-[#FDE047]' : 'text-[#5E584D]'
                   }`}
                 >
                   {t('ब्लाऊज मापे', 'Blouse Fields')}
@@ -590,7 +590,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                   type="button"
                   onClick={() => setMeasurementType('parkar')}
                   className={`rounded px-2.5 py-1 font-semibold cursor-pointer ${
-                    measurementType === 'parkar' ? 'bg-[#0B0B0D] text-[#E2C376]' : 'text-[#5E584D]'
+                    measurementType === 'parkar' ? 'bg-[#0B0B0D] text-[#FDE047]' : 'text-[#5E584D]'
                   }`}
                 >
                   {t('परकर मापे', 'Parkar Fields')}
@@ -608,7 +608,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                     onClick={() => toggleSize(sz)}
                     className={`rounded-md border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
                       selected
-                        ? 'border-[#0B0B0D] bg-[#0B0B0D] text-[#E2C376]'
+                        ? 'border-[#0B0B0D] bg-[#0B0B0D] text-[#FDE047]'
                         : 'border-[#E5E0D5] bg-white text-[#4A463D]'
                     }`}
                   >
@@ -665,9 +665,9 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
               type="checkbox"
               checked={featured}
               onChange={(e) => setFeatured(e.target.checked)}
-              className="h-4 w-4 accent-[#0B0B0D]"
+              className="h-4 w-4 accent-[#991B1B]"
             />
-            <Star className="h-3.5 w-3.5 text-[#C8A24B]" />
+            <Star className="h-3.5 w-3.5 text-[#991B1B]" />
             <span>{t('मुख्यपृष्ठावर खास प्रॉडक्ट म्हणून दाखवा', 'Feature on Homepage Showcase')}</span>
           </label>
 
@@ -689,7 +689,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
             <button
               type="submit"
               disabled={saving || uploadingMedia}
-              className="rounded-md bg-[#0B0B0D] px-6 py-2.5 text-sm font-semibold text-[#E2C376] hover:bg-[#1E1E24] disabled:opacity-60 cursor-pointer"
+              className="rounded-md bg-[#FACC15] border border-[#0B0B0D] px-6 py-2.5 text-sm font-bold text-[#0B0B0D] hover:bg-[#FDE047] disabled:opacity-60 cursor-pointer"
             >
               {saving
                 ? t('सेव्ह होत आहे...', 'Saving...')

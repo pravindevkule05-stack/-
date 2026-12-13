@@ -203,19 +203,19 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       aria-modal="true"
       aria-labelledby="pdp-title"
     >
-      <div className="relative grid max-h-[94vh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-xl border border-[#C8A24B]/40 bg-[#FAF9F6] shadow-2xl md:grid-cols-12">
+      <div className="relative grid max-h-[94vh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB] shadow-2xl md:grid-cols-12">
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-3 right-3 z-20 rounded-full bg-[#0B0B0D]/85 p-2 text-[#E2C376] shadow-sm hover:bg-[#0B0B0D] cursor-pointer"
+          className="absolute top-3 right-3 z-20 rounded-full border border-[#FACC15] bg-[#0B0B0D]/90 p-2 text-[#FDE047] shadow-sm hover:bg-[#0B0B0D] cursor-pointer"
           aria-label="Close"
         >
           <X className="h-5 w-5" />
         </button>
 
         {/* Left: Multi-Photo Gallery & Product Video */}
-        <div className="flex flex-col bg-[#141418] p-4 md:col-span-5">
-          <div className="relative aspect-[4/4] w-full overflow-hidden rounded-lg border border-[#C8A24B]/30 bg-[#0B0B0D]">
+        <div className="flex flex-col bg-[#7F1D1D] p-4 md:col-span-5">
+          <div className="relative aspect-[4/4] w-full overflow-hidden rounded-lg border-2 border-[#FACC15]/60 bg-[#0B0B0D]">
             {showVideoTab && hasVideo ? (
               resolvedVideoUrl ? (
                 <video
@@ -287,10 +287,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               <button
                 type="button"
                 onClick={() => setShowVideoTab(true)}
-                className={`flex h-14 items-center gap-1.5 rounded-md border px-3 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`flex h-14 items-center gap-1.5 rounded-md border px-3 text-xs font-bold transition-colors cursor-pointer ${
                   showVideoTab
-                    ? 'border-[#E2C376] bg-[#C8A24B] text-[#0B0B0D]'
-                    : 'border-[#C8A24B]/40 bg-[#0B0B0D] text-[#E2C376]'
+                    ? 'border-[#0B0B0D] bg-[#FACC15] text-[#0B0B0D]'
+                    : 'border-[#FACC15]/60 bg-[#0B0B0D] text-[#FDE047]'
                 }`}
               >
                 <Play className="h-3.5 w-3.5" />
@@ -304,7 +304,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         <div className="flex flex-col justify-between p-5 sm:p-6 md:col-span-7">
           <div>
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#5E584D]">
-              <span className="font-semibold text-[#9A7828]">
+              <span className="font-bold text-[#991B1B]">
                 {lang === 'mr' ? catMeta.labelMr : catMeta.labelEn}
               </span>
               <span aria-hidden="true">·</span>
@@ -367,7 +367,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 <button
                   type="button"
                   onClick={onOpenSizeChart}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#9A7828] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#991B1B] hover:underline cursor-pointer"
                 >
                   <Ruler className="h-3.5 w-3.5" />
                   <span>{t('साईझ तक्ता पहा', 'Size Chart')}</span>
@@ -381,8 +381,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     onClick={() => handleSizeSelect(sz)}
                     className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                       selectedSize === sz
-                        ? 'border-[#0B0B0D] bg-[#0B0B0D] text-[#E2C376]'
-                        : 'border-[#E5E0D5] bg-white text-[#0B0B0D] hover:border-[#C8A24B]'
+                        ? 'border-[#0B0B0D] bg-[#0B0B0D] text-[#FDE047]'
+                        : 'border-[#E5E0D5] bg-white text-[#0B0B0D] hover:border-[#991B1B]'
                     }`}
                   >
                     {sz}
@@ -603,7 +603,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#C8A24B] px-4 py-2.5 text-sm font-semibold text-[#0B0B0D] transition-colors hover:bg-[#E2C376]"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-[#0B0B0D] bg-[#FACC15] px-4 py-2.5 text-sm font-bold text-[#0B0B0D] transition-colors hover:bg-[#FDE047]"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>{t('WhatsApp वर ऑर्डर करा', 'Order via WhatsApp')}</span>
@@ -613,7 +613,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 type="button"
                 disabled={outOfStock}
                 onClick={handleAdd}
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0B0B0D] px-4 py-2.5 text-sm font-semibold text-[#E2C376] transition-colors hover:bg-[#1C1C22] disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0B0B0D] px-4 py-2.5 text-sm font-bold text-[#FDE047] transition-colors hover:bg-[#1C1C22] disabled:opacity-50 cursor-pointer"
               >
                 {added ? (
                   <>

@@ -82,19 +82,19 @@ export const AccountPage: React.FC<AccountPageProps> = ({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-col items-start justify-between gap-6 border-b border-[#E5E0D5] pb-8 md:flex-row md:items-center">
+      <div className="flex flex-col items-start justify-between gap-6 border-b border-[#FACC15]/45 pb-8 md:flex-row md:items-center">
         <div className="flex items-center gap-4">
-          <div className="rounded-lg border border-[#C8A24B]/35 bg-white p-2.5">
+          <div className="rounded-lg border-2 border-[#0B0B0D] bg-[#7F1D1D] p-2.5 ring-1 ring-[#FACC15]">
             <BrandLogo variant="page" />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#9A7828]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#FDE047]">
               {settings.brandName} · {t('ग्राहक व अ‍ॅडमिन खाते', 'Account & Console')}
             </p>
-            <h1 className="mt-1 font-display text-3xl font-bold text-[#0B0B0D]">
+            <h1 className="mt-1 font-display text-3xl font-bold text-white">
               {t('माझे खाते (My Account)', 'My Account')}
             </h1>
-            <p className="mt-1 text-sm text-[#5E584D]">
+            <p className="mt-1 text-sm text-[#FEF9C3]">
               {t(
                 'पत्ता, मोबाईल नंबर जतन करा व तुमच्या ऑर्डर्स व्यवस्थापित करा.',
                 'Save your delivery address, phone number, and sync your orders.',
@@ -108,9 +108,9 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             <button
               type="button"
               onClick={() => void signOutUser()}
-              className="inline-flex items-center gap-2 rounded-md border border-[#E5E0D5] bg-white px-4 py-2 text-xs font-medium text-[#0B0B0D] hover:border-[#C8A24B] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-md border border-[#FACC15] bg-[#0B0B0D] px-4 py-2 text-xs font-bold text-[#FDE047] hover:bg-[#1E1E24] cursor-pointer"
             >
-              <LogOut className="h-3.5 w-3.5 text-[#C8A24B]" />
+              <LogOut className="h-3.5 w-3.5 text-[#FACC15]" />
               <span>{t('लॉगआउट', 'Logout')} ({user.email})</span>
             </button>
           ) : (
@@ -118,7 +118,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               type="button"
               disabled={signingIn}
               onClick={() => void handleCustomerSignIn()}
-              className="inline-flex items-center gap-2 rounded-md bg-[#0B0B0D] px-4 py-2.5 text-xs font-semibold text-[#E2C376] hover:bg-[#1E1E24] disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-md border border-[#0B0B0D] bg-[#FACC15] px-4 py-2.5 text-xs font-bold text-[#0B0B0D] hover:bg-[#FDE047] disabled:opacity-60 cursor-pointer"
             >
               <LogIn className="h-3.5 w-3.5" />
               <span>{signingIn ? t('लॉगिन होत आहे...', 'Signing in...') : t('Google ने लॉगिन करा', 'Sign in with Google')}</span>
@@ -131,10 +131,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         <div className="lg:col-span-7">
           <form
             onSubmit={(e) => void handleSaveProfile(e)}
-            className="rounded-xl border border-[#E5E0D5] bg-white p-6"
+            className="rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB] p-6"
           >
             <div className="flex items-center gap-2 border-b border-[#E5E0D5] pb-4">
-              <User className="h-5 w-5 text-[#C8A24B]" />
+              <User className="h-5 w-5 text-[#991B1B]" />
               <h2 className="font-display text-xl font-bold text-[#0B0B0D]">
                 {t('ग्राहक प्रोफाइल व डिलिव्हरी पत्ता', 'Customer Profile & Delivery Address')}
               </h2>
@@ -205,7 +205,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-md bg-[#0B0B0D] px-5 py-2.5 text-sm font-semibold text-[#E2C376] hover:bg-[#1E1E24] disabled:opacity-60 cursor-pointer"
+                  className="rounded-md bg-[#0B0B0D] px-5 py-2.5 text-sm font-bold text-[#FDE047] hover:bg-[#1E1E24] disabled:opacity-60 cursor-pointer"
                 >
                   {saving ? t('जतन होत आहे...', 'Saving...') : t('माहिती जतन करा', 'Save Profile')}
                 </button>
@@ -215,7 +215,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         </div>
 
         <div className="space-y-4 lg:col-span-5">
-          <div className="rounded-xl border border-[#E5E0D5] bg-white p-6">
+          <div className="rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB] p-6">
             <h3 className="font-display text-lg font-bold text-[#0B0B0D]">
               {t('जलद विभाग', 'Quick Store Links')}
             </h3>
@@ -223,10 +223,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('orders')}
-                className="flex w-full items-center justify-between rounded-lg border border-[#E5E0D5] bg-[#FAF9F6] px-4 py-3 text-left text-sm font-medium text-[#0B0B0D] hover:border-[#C8A24B] cursor-pointer"
+                className="flex w-full items-center justify-between rounded-lg border border-[#E5E0D5] bg-white px-4 py-3 text-left text-sm font-medium text-[#0B0B0D] hover:border-[#991B1B] cursor-pointer"
               >
                 <span className="inline-flex items-center gap-2.5">
-                  <Package className="h-4 w-4 text-[#C8A24B]" />
+                  <Package className="h-4 w-4 text-[#991B1B]" />
                   <span>{t('माझ्या ऑर्डर्स पहा', 'My Orders')}</span>
                 </span>
                 <span className="text-xs text-[#5E584D] tabular-nums">{orders.length} →</span>
@@ -235,10 +235,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('pricelist')}
-                className="flex w-full items-center justify-between rounded-lg border border-[#E5E0D5] bg-[#FAF9F6] px-4 py-3 text-left text-sm font-medium text-[#0B0B0D] hover:border-[#C8A24B] cursor-pointer"
+                className="flex w-full items-center justify-between rounded-lg border border-[#E5E0D5] bg-white px-4 py-3 text-left text-sm font-medium text-[#0B0B0D] hover:border-[#991B1B] cursor-pointer"
               >
                 <span className="inline-flex items-center gap-2.5">
-                  <IndianRupee className="h-4 w-4 text-[#C8A24B]" />
+                  <IndianRupee className="h-4 w-4 text-[#991B1B]" />
                   <span>{t('दरपत्रक व साईझ तक्ता', 'Price List & Size Chart')}</span>
                 </span>
                 <span className="text-xs text-[#5E584D]">→</span>
@@ -247,10 +247,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('galleries')}
-                className="flex w-full items-center justify-between rounded-lg border border-[#E5E0D5] bg-[#FAF9F6] px-4 py-3 text-left text-sm font-medium text-[#0B0B0D] hover:border-[#C8A24B] cursor-pointer"
+                className="flex w-full items-center justify-between rounded-lg border border-[#E5E0D5] bg-white px-4 py-3 text-left text-sm font-medium text-[#0B0B0D] hover:border-[#991B1B] cursor-pointer"
               >
                 <span className="inline-flex items-center gap-2.5">
-                  <Images className="h-4 w-4 text-[#C8A24B]" />
+                  <Images className="h-4 w-4 text-[#991B1B]" />
                   <span>{t('फोटो, व्हिडिओ व सोशल मीडिया', 'Galleries & Video Reels')}</span>
                 </span>
                 <span className="text-xs text-[#5E584D]">→</span>
@@ -259,10 +259,10 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="flex w-full items-center justify-between rounded-lg border border-[#E5E0D5] bg-[#FAF9F6] px-4 py-3 text-left text-sm font-medium text-[#0B0B0D] hover:border-[#C8A24B] cursor-pointer"
+                className="flex w-full items-center justify-between rounded-lg border border-[#E5E0D5] bg-white px-4 py-3 text-left text-sm font-medium text-[#0B0B0D] hover:border-[#991B1B] cursor-pointer"
               >
                 <span className="inline-flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 text-[#C8A24B]" />
+                  <Phone className="h-4 w-4 text-[#991B1B]" />
                   <span>{t('संपर्क व अँड्रॉइड अ‍ॅप', 'Contact & App')} ({settings.contactPhone})</span>
                 </span>
                 <span className="text-xs text-[#5E584D]">→</span>
@@ -271,13 +271,13 @@ export const AccountPage: React.FC<AccountPageProps> = ({
           </div>
 
           {!isAdmin && (
-            <div className="rounded-xl border border-[#C8A24B]/40 bg-[#0B0B0D] p-5 text-[#FAF9F6]">
+            <div className="rounded-xl border-2 border-[#FACC15] bg-[#0B0B0D] p-5 text-[#FFFBEB]">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold text-[#E2C376]">
+                  <p className="text-xs font-bold text-[#FDE047]">
                     {t('स्टोअर मालक / अ‍ॅडमिन लॉगिन', 'Boutique Admin Login')}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#D6D0C4]">
+                  <p className="mt-0.5 text-[11px] text-[#FEF9C3]">
                     {t(
                       'फक्त अधिकृत अ‍ॅडमिनसाठी फोटो, दरपत्रक, बॅनर्स व ऑर्डर्स नियंत्रण',
                       'Exclusive owner login for managing products, prices, banners, and orders',
@@ -287,7 +287,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 <button
                   type="button"
                   onClick={onOpenAdminLogin}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[#C8A24B] px-3.5 py-2 text-xs font-semibold text-[#0B0B0D] hover:bg-[#E2C376] whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#FACC15] px-3.5 py-2 text-xs font-bold text-[#0B0B0D] hover:bg-[#FDE047] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <ShieldCheck className="h-3.5 w-3.5" />
                   <span>{t('अ‍ॅडमिन लॉगिन', 'Admin Login')}</span>

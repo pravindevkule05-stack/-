@@ -440,15 +440,15 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
   ];
 
   return (
-    <section className="mt-10 rounded-xl border border-[#C8A24B]/45 bg-white p-5 sm:p-7">
+    <section className="mt-10 rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB] p-5 sm:p-7 shadow-xl">
       {/* Top Admin Header & Summary KPIs */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[#E5E0D5] pb-5 md:flex-row md:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#FDE047]/60 pb-5 md:flex-row md:items-center">
         <div className="flex items-center gap-3">
-          <div className="rounded-lg bg-[#0B0B0D] p-2.5 text-[#E2C376]">
+          <div className="rounded-lg bg-[#7F1D1D] border border-[#FACC15] p-2.5 text-[#FDE047]">
             <LayoutDashboard className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#9A7828]">
+            <p className="text-[11px] font-bold uppercase tracking-widest text-[#991B1B]">
               No-Code Control Center · {settings.brandName}
             </p>
             <h2 className="font-display text-2xl font-bold text-[#0B0B0D]">
@@ -461,7 +461,7 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
           <button
             type="button"
             onClick={onOpenAddProduct}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#0B0B0D] px-3.5 py-2 text-xs font-semibold text-[#E2C376] hover:bg-[#1E1E24] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#0B0B0D] px-3.5 py-2 text-xs font-semibold text-[#FDE047] hover:bg-[#1E1E24] cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>{t('नवीन प्रॉडक्ट / फोटो', 'Add Product')}</span>
@@ -469,7 +469,7 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
           <button
             type="button"
             onClick={onOpenDriveLinks}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#C8A24B] px-3.5 py-2 text-xs font-semibold text-[#0B0B0D] hover:bg-[#E2C376] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#FACC15] border border-[#0B0B0D] px-3.5 py-2 text-xs font-bold text-[#0B0B0D] hover:bg-[#FDE047] cursor-pointer"
           >
             <HardDrive className="h-3.5 w-3.5" />
             <span>{t('अँड्रॉइड व गुगल ड्राईव्ह सेटअप', 'Android & Drive Setup')}</span>
@@ -477,9 +477,9 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
           <button
             type="button"
             onClick={onOpenLogoUploader}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E0D5] bg-[#FAF9F6] px-3.5 py-2 text-xs font-medium text-[#0B0B0D] hover:border-[#C8A24B] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E0D5] bg-white px-3.5 py-2 text-xs font-medium text-[#0B0B0D] hover:border-[#991B1B] cursor-pointer"
           >
-            <Upload className="h-3.5 w-3.5 text-[#C8A24B]" />
+            <Upload className="h-3.5 w-3.5 text-[#991B1B]" />
             <span>{t('लोगो बदला', 'Brand Logo')}</span>
           </button>
         </div>
@@ -487,26 +487,26 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
 
       {/* KPI Strip */}
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-lg border border-[#E5E0D5] bg-[#FAF9F6] p-4">
-          <p className="text-xs text-[#5E584D]">{t('एकूण प्रॉडक्ट्स', 'Total Products')}</p>
+        <div className="rounded-lg border border-[#FACC15] bg-white p-4">
+          <p className="text-xs font-medium text-[#5E584D]">{t('एकूण प्रॉडक्ट्स', 'Total Products')}</p>
           <p className="mt-1 font-display text-2xl font-bold text-[#0B0B0D] tabular-nums">
             {products.length}
           </p>
         </div>
-        <div className="rounded-lg border border-[#E5E0D5] bg-[#FAF9F6] p-4">
-          <p className="text-xs text-[#5E584D]">{t('एकूण कॅटेगरीज', 'Total Categories')}</p>
+        <div className="rounded-lg border border-[#FACC15] bg-white p-4">
+          <p className="text-xs font-medium text-[#5E584D]">{t('एकूण कॅटेगरीज', 'Total Categories')}</p>
           <p className="mt-1 font-display text-2xl font-bold text-[#0B0B0D] tabular-nums">
             {settings.categories.length}
           </p>
         </div>
-        <div className="rounded-lg border border-[#E5E0D5] bg-[#FAF9F6] p-4">
-          <p className="text-xs text-[#5E584D]">{t('ग्राहक ऑर्डर्स', 'Customer Orders')}</p>
+        <div className="rounded-lg border border-[#FACC15] bg-white p-4">
+          <p className="text-xs font-medium text-[#5E584D]">{t('ग्राहक ऑर्डर्स', 'Customer Orders')}</p>
           <p className="mt-1 font-display text-2xl font-bold text-[#0B0B0D] tabular-nums">
             {allAdminOrders.length}
           </p>
         </div>
-        <div className="rounded-lg border border-[#E5E0D5] bg-[#FAF9F6] p-4">
-          <p className="text-xs text-[#5E584D]">{t('फोटो/व्हिडिओ गॅलरी', 'Galleries')}</p>
+        <div className="rounded-lg border border-[#FACC15] bg-white p-4">
+          <p className="text-xs font-medium text-[#5E584D]">{t('फोटो/व्हिडिओ गॅलरी', 'Galleries')}</p>
           <p className="mt-1 font-display text-2xl font-bold text-[#0B0B0D] tabular-nums">
             {galleries.length}
           </p>
@@ -529,8 +529,8 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
             onClick={() => setTab(item.id)}
             className={`inline-flex items-center gap-1.5 rounded-md border px-3.5 py-2 text-xs font-semibold cursor-pointer ${
               tab === item.id
-                ? 'border-[#0B0B0D] bg-[#0B0B0D] text-[#E2C376]'
-                : 'border-[#E5E0D5] bg-[#FAF9F6] text-[#4A463D] hover:border-[#C8A24B]'
+                ? 'border-[#0B0B0D] bg-[#0B0B0D] text-[#FDE047]'
+                : 'border-[#E5E0D5] bg-white text-[#0B0B0D] hover:border-[#991B1B]'
             }`}
           >
             {item.icon}
@@ -549,7 +549,7 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
             <button
               type="button"
               onClick={onOpenAddProduct}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#C8A24B] px-3.5 py-1.5 text-xs font-semibold text-[#0B0B0D] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#FACC15] border border-[#0B0B0D] px-3.5 py-1.5 text-xs font-bold text-[#0B0B0D] hover:bg-[#FDE047] cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>{t('नवीन प्रॉडक्ट अपलोड करा', 'Upload New Product')}</span>
@@ -557,7 +557,7 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
           </div>
 
           {products.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[#C8A24B]/50 bg-[#FAF9F6] p-8 text-center text-xs text-[#5E584D]">
+            <div className="rounded-lg border border-dashed border-[#991B1B]/50 bg-white p-8 text-center text-xs text-[#5E584D]">
               {t(
                 'अद्याप कोणतेही प्रॉडक्ट अपलोड केलेले नाहीत. वरील बटनावर क्लिक करून तुमचा पहिला मूळ फोटो व व्हिडिओ अपलोड करा.',
                 'No products uploaded yet. Click Upload New Product to add original photos and videos.',
@@ -570,14 +570,14 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
                 return (
                   <div
                     key={prod.id}
-                    className="flex gap-4 rounded-lg border border-[#E5E0D5] bg-[#FAF9F6] p-3.5"
+                    className="flex gap-4 rounded-lg border border-[#E5E0D5] bg-white p-3.5"
                   >
                     <div className="h-20 w-20 shrink-0 overflow-hidden rounded-md bg-[#141418]">
                       <ProductVisual product={prod} />
                     </div>
                     <div className="flex flex-1 flex-col justify-between">
                       <div>
-                        <p className="text-[11px] font-medium text-[#9A7828]">
+                        <p className="text-[11px] font-semibold text-[#991B1B]">
                           {lang === 'mr' ? cat.labelMr : cat.labelEn}
                         </p>
                         <h4 className="font-semibold text-sm text-[#0B0B0D]">{prod.nameMr}</h4>
@@ -687,7 +687,7 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
             <div className="flex gap-2">
               <button
                 type="submit"
-                className="rounded-md bg-[#0B0B0D] px-5 py-2 text-xs font-semibold text-[#E2C376] cursor-pointer"
+                className="rounded-md bg-[#0B0B0D] px-5 py-2 text-xs font-semibold text-[#FDE047] cursor-pointer"
               >
                 {editingCatId ? t('कॅटेगरी अपडेट करा', 'Update Category') : t('नवीन कॅटेगरी जोडा', 'Add Category')}
               </button>
@@ -835,7 +835,7 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
             <div className="flex gap-2">
               <button
                 type="submit"
-                className="rounded-md bg-[#0B0B0D] px-5 py-2 text-xs font-semibold text-[#E2C376] cursor-pointer"
+                className="rounded-md bg-[#0B0B0D] px-5 py-2 text-xs font-semibold text-[#FDE047] cursor-pointer"
               >
                 {editingPriceId ? t('अपडेट करा', 'Update') : t('दर जोडा', 'Add Price')}
               </button>
@@ -903,7 +903,7 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
                   onClick={() => setActiveSizeKey(sz)}
                   className={`rounded-md border px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
                     activeSizeKey === sz
-                      ? 'border-[#0B0B0D] bg-[#0B0B0D] text-[#E2C376]'
+                      ? 'border-[#0B0B0D] bg-[#0B0B0D] text-[#FDE047]'
                       : 'border-[#E5E0D5] bg-white text-[#4A463D]'
                   }`}
                 >
@@ -915,7 +915,7 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
             <button
               type="button"
               onClick={() => void handleSaveSizeGuides()}
-              className="rounded-md bg-[#C8A24B] px-5 py-2 text-xs font-semibold text-[#0B0B0D] hover:bg-[#E2C376] cursor-pointer"
+              className="rounded-md bg-[#FACC15] border border-[#0B0B0D] px-5 py-2 text-xs font-bold text-[#0B0B0D] hover:bg-[#FDE047] cursor-pointer"
             >
               {t('माप तक्ता सेव्ह करा', 'Save Measurement Defaults')}
             </button>
@@ -1104,7 +1104,7 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
             <button
               type="submit"
               disabled={uploadingGalleryMedia}
-              className="rounded-md bg-[#0B0B0D] px-5 py-2 text-xs font-semibold text-[#E2C376] cursor-pointer"
+              className="rounded-md bg-[#0B0B0D] px-5 py-2 text-xs font-semibold text-[#FDE047] cursor-pointer"
             >
               {t('गॅलरी प्रकाशित करा', 'Publish Gallery')}
             </button>
@@ -1547,7 +1547,7 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
           <button
             type="submit"
             disabled={savingSite}
-            className="w-full rounded-md bg-[#0B0B0D] py-3 text-sm font-semibold text-[#E2C376] hover:bg-[#1E1E24] disabled:opacity-60 cursor-pointer"
+            className="w-full rounded-md bg-[#0B0B0D] py-3 text-sm font-semibold text-[#FDE047] hover:bg-[#1E1E24] disabled:opacity-60 cursor-pointer"
           >
             {savingSite
               ? t('सेव्ह होत आहे...', 'Saving...')
@@ -1572,20 +1572,20 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
           )}
 
           {/* Current Admin Session & Logout */}
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#C8A24B]/40 bg-[#0B0B0D] p-5 text-[#FAF9F6]">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border-2 border-[#FACC15] bg-[#7F1D1D] p-5 text-white">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#C8A24B]">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#FDE047]">
                 {isPrimaryAdmin ? t('मुख्य स्टोअर अ‍ॅडमिन', 'Primary Store Owner') : t('अधिकृत अ‍ॅडमिन', 'Authorized Admin')}
               </p>
               <p className="mt-1 text-base font-bold text-white">{user?.email}</p>
-              <p className="mt-0.5 text-xs text-[#D6D0C4]">
+              <p className="mt-0.5 text-xs text-[#FEF9C3]">
                 {t('फोटो, व्हिडिओ व स्टोअर बदलण्याची संपूर्ण परवानगी सक्रिय आहे.', 'Admin-only uploads & store management active.')}
               </p>
             </div>
             <button
               type="button"
               onClick={() => void signOutAdmin()}
-              className="inline-flex items-center gap-2 rounded-md bg-[#C8A24B] px-4 py-2 text-xs font-semibold text-[#0B0B0D] hover:bg-[#E2C376] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-md bg-[#FACC15] border border-[#0B0B0D] px-4 py-2 text-xs font-bold text-[#0B0B0D] hover:bg-[#FDE047] cursor-pointer"
             >
               <LogOut className="h-4 w-4" />
               <span>{t('अ‍ॅडमिन लॉगआउट', 'Logout Admin')}</span>
@@ -1633,7 +1633,7 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
               <div className="flex flex-wrap gap-2 pt-1">
                 <button
                   type="submit"
-                  className="rounded-md bg-[#0B0B0D] px-4 py-2 text-xs font-semibold text-[#E2C376] cursor-pointer"
+                  className="rounded-md bg-[#0B0B0D] px-4 py-2 text-xs font-semibold text-[#FDE047] cursor-pointer"
                 >
                   {t('पासवर्ड अपडेट करा', 'Update Password')}
                 </button>
@@ -1653,16 +1653,16 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
             </form>
 
             {/* Authorized Admin Emails Management */}
-            <div className="rounded-xl border border-[#E5E0D5] bg-[#FAF9F6] p-5 space-y-3">
+            <div className="rounded-xl border border-[#E5E0D5] bg-white p-5 space-y-3">
               <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-[#C8A24B]" />
+                <Mail className="h-4 w-4 text-[#991B1B]" />
                 <h3 className="font-display text-lg font-bold text-[#0B0B0D]">
                   {t('अधिकृत अ‍ॅडमिन ईमेल (Configurable Admin Emails)', 'Authorized Admin Emails')}
                 </h3>
               </div>
 
-              <div className="rounded-md border border-[#E5E0D5] bg-white px-3 py-2 text-xs">
-                <span className="font-semibold text-[#9A7828]">Primary Owner: </span>
+              <div className="rounded-md border border-[#FACC15] bg-[#FFFBEB] px-3 py-2 text-xs">
+                <span className="font-semibold text-[#991B1B]">Primary Owner: </span>
                 <span className="font-medium text-[#0B0B0D]">{BOOTSTRAPPED_ADMIN_EMAIL}</span>
               </div>
 
@@ -1679,7 +1679,7 @@ export const AdminDashboardSection: React.FC<AdminDashboardSectionProps> = ({
                     />
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1 rounded-md bg-[#C8A24B] px-3.5 py-2 text-xs font-semibold text-[#0B0B0D] hover:bg-[#E2C376] cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-md bg-[#FACC15] border border-[#0B0B0D] px-3.5 py-2 text-xs font-bold text-[#0B0B0D] hover:bg-[#FDE047] cursor-pointer"
                     >
                       <UserPlus className="h-3.5 w-3.5" />
                       <span>{t('जोडा', 'Add')}</span>

@@ -92,15 +92,15 @@ export const PriceListPage: React.FC<PriceListPageProps> = ({onOpenSizeChart}) =
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-col items-start justify-between gap-4 border-b border-[#E5E0D5] pb-6 md:flex-row md:items-end">
+      <div className="flex flex-col items-start justify-between gap-4 border-b border-[#FACC15]/45 pb-6 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#9A7828]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#FDE047]">
             {settings.brandName} · {t('दरपत्रक', 'Rate Card')}
           </p>
-          <h1 className="mt-1 font-display text-3xl font-bold text-[#0B0B0D]">
+          <h1 className="mt-1 font-display text-3xl font-bold text-white">
             {t('संपूर्ण दरपत्रक (Price List)', 'Boutique Price List')}
           </h1>
-          <p className="mt-1 text-xs text-[#5E584D] sm:text-sm">
+          <p className="mt-1 text-xs text-[#FEF9C3] sm:text-sm">
             {t(
               'साधे, कटोरी, प्रिन्सेस कट, डिझायनर, साधे व भारी ब्लाऊज पीस व परकर यांचे अद्ययावत दर.',
               'Live pricing for tailored blouses, plain & heavy blouse pieces, ready-to-wear, and parkar.',
@@ -112,9 +112,9 @@ export const PriceListPage: React.FC<PriceListPageProps> = ({onOpenSizeChart}) =
           <button
             type="button"
             onClick={onOpenSizeChart}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E0D5] bg-white px-4 py-2 text-xs font-semibold text-[#0B0B0D] hover:border-[#C8A24B] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#0B0B0D] bg-[#FACC15] px-4 py-2 text-xs font-bold text-[#0B0B0D] hover:bg-[#FDE047] cursor-pointer"
           >
-            <Ruler className="h-3.5 w-3.5 text-[#C8A24B]" />
+            <Ruler className="h-3.5 w-3.5" />
             <span>{t('XS–XXL माप तक्ता पहा', 'View Size Chart')}</span>
           </button>
 
@@ -122,7 +122,7 @@ export const PriceListPage: React.FC<PriceListPageProps> = ({onOpenSizeChart}) =
             <button
               type="button"
               onClick={openAddForm}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#0B0B0D] px-4 py-2 text-xs font-semibold text-[#E2C376] hover:bg-[#1E1E24] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#FACC15] bg-[#0B0B0D] px-4 py-2 text-xs font-bold text-[#FDE047] hover:bg-[#1E1E24] cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>{t('नवीन दर जोडा', 'Add New Price')}</span>
@@ -135,7 +135,7 @@ export const PriceListPage: React.FC<PriceListPageProps> = ({onOpenSizeChart}) =
       {isAdmin && showForm && (
         <form
           onSubmit={(e) => void handleSave(e)}
-          className="mt-6 rounded-xl border border-[#C8A24B]/50 bg-white p-5 space-y-4"
+          className="mt-6 rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB] p-5 space-y-4"
         >
           <div className="flex items-center justify-between border-b border-[#E5E0D5] pb-3">
             <h2 className="font-display text-lg font-bold text-[#0B0B0D]">
@@ -274,14 +274,14 @@ export const PriceListPage: React.FC<PriceListPageProps> = ({onOpenSizeChart}) =
       )}
 
       {/* Price Table */}
-      <div className="mt-8 overflow-x-auto rounded-xl border border-[#E5E0D5] bg-white">
+      <div className="mt-8 overflow-x-auto rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB]">
         {priceList.length === 0 ? (
           <div className="p-12 text-center">
-            <IndianRupee className="mx-auto h-9 w-9 text-[#C8A24B]" />
+            <IndianRupee className="mx-auto h-9 w-9 text-[#991B1B]" />
             <h2 className="mt-3 font-display text-xl font-bold text-[#0B0B0D]">
               {t('दरपत्रकातील नोंदी अद्याप जोडलेल्या नाहीत', 'No Price List Entries Yet')}
             </h2>
-            <p className="mt-1 text-xs text-[#5E584D] sm:text-sm">
+            <p className="mt-1 text-xs text-[#4A3B2C] sm:text-sm">
               {t(
                 'अ‍ॅडमिन डॅशबोर्ड किंवा वरील बटनावरून नवीन दर व डिस्काउंट किंमती जोडा.',
                 'Admin can add, edit, and delete pricing rows directly from here or Admin Console.',
@@ -291,7 +291,7 @@ export const PriceListPage: React.FC<PriceListPageProps> = ({onOpenSizeChart}) =
         ) : (
           <table className="w-full text-left text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-[#E5E0D5] bg-[#0B0B0D] text-[#E2C376]">
+              <tr className="border-b-2 border-[#FACC15] bg-[#7F1D1D] text-[#FDE047]">
                 <th className="px-4 py-3 font-semibold">{t('विभाग व सेवा', 'Item & Category')}</th>
                 <th className="px-4 py-3 font-semibold">{t('साईझ / माप', 'Sizes & Measurements')}</th>
                 <th className="px-4 py-3 font-semibold">{t('मूळ किंमत', 'Regular')}</th>
@@ -299,18 +299,18 @@ export const PriceListPage: React.FC<PriceListPageProps> = ({onOpenSizeChart}) =
                 <th className="px-4 py-3 text-right font-semibold">{t('ऑर्डर / कृती', 'Action')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E0D5]">
+            <tbody className="divide-y divide-[#FDE047]/60">
               {priceList.map((item) => {
                 const whatsappUrl = `https://wa.me/91${settings.whatsappNumber}?text=${encodeURIComponent(
                   `नमस्कार ${settings.brandName}, मला दरपत्रकातील "${item.titleMr}" (₹${item.discountPrice}) साठी बुकिंग / ऑर्डर करायची आहे.`,
                 )}`;
                 return (
-                  <tr key={item.id} className="hover:bg-[#FAF9F6]">
+                  <tr key={item.id} className="hover:bg-[#FEF9C3]/60">
                     <td className="px-4 py-3.5">
                       <p className="font-semibold text-[#0B0B0D]">
                         {lang === 'mr' ? item.titleMr : item.titleEn || item.titleMr}
                       </p>
-                      <p className="text-[11px] text-[#9A7828]">{item.category}</p>
+                      <p className="text-[11px] font-semibold text-[#991B1B]">{item.category}</p>
                       {item.notes && <p className="mt-0.5 text-[11px] text-[#5E584D]">{item.notes}</p>}
                     </td>
                     <td className="px-4 py-3.5 text-xs text-[#4A463D]">
@@ -331,7 +331,7 @@ export const PriceListPage: React.FC<PriceListPageProps> = ({onOpenSizeChart}) =
                           href={whatsappUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 rounded-md bg-[#C8A24B] px-3 py-1.5 text-xs font-semibold text-[#0B0B0D] hover:bg-[#E2C376]"
+                          className="inline-flex items-center gap-1 rounded-md border border-[#0B0B0D] bg-[#FACC15] px-3 py-1.5 text-xs font-bold text-[#0B0B0D] hover:bg-[#FDE047]"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />
                           <span>WhatsApp</span>

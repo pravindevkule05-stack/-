@@ -26,10 +26,10 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({variant = 'header', classNa
   if (hasError) {
     return (
       <div
-        className={`inline-flex items-center justify-center rounded border border-[#C8A24B]/40 bg-[#0B0B0D] px-3 py-1.5 text-center ${className}`}
+        className={`inline-flex items-center justify-center rounded border-2 border-[#FACC15] bg-[#0B0B0D] px-3 py-1.5 text-center ${className}`}
         aria-label={settings.brandName}
       >
-        <span className="font-display text-sm font-bold text-[#E2C376]">{settings.brandName}</span>
+        <span className="font-display text-sm font-bold text-[#FDE047]">{settings.brandName}</span>
       </div>
     );
   }

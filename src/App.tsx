@@ -176,7 +176,7 @@ function StorefrontShell() {
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#0B0B0D]">
+    <div className="flex min-h-screen flex-col bg-[#991B1B] text-[#0B0B0D]">
       <SplashScreen visible={showSplash} onDismiss={() => setShowSplash(false)} />
 
       <Header

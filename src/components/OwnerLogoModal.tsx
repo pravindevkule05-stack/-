@@ -109,10 +109,10 @@ export const OwnerLogoModal: React.FC<OwnerLogoModalProps> = ({
       aria-modal="true"
       aria-labelledby="owner-logo-title"
     >
-      <div className="w-full max-w-lg rounded-xl border border-[#E8E1D7] bg-[#FCFBF9] p-6 shadow-xl">
+      <div className="w-full max-w-lg rounded-xl border-2 border-[#FACC15] bg-[#FFFBEB] p-6 shadow-xl">
         <div className="flex items-start justify-between gap-4 border-b border-[#E8E1D7] pb-4">
           <div>
-            <h3 id="owner-logo-title" className="font-display text-xl font-bold text-[#1A1517]">
+            <h3 id="owner-logo-title" className="font-display text-xl font-bold text-[#0B0B0D]">
               अधिकृत व्यवसाय लोगो अपलोड करा (Admin)
             </h3>
             <p className="mt-1 text-xs text-[#5E5256]">
@@ -147,7 +147,7 @@ export const OwnerLogoModal: React.FC<OwnerLogoModalProps> = ({
               type="button"
               disabled={saving}
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 rounded-md bg-[#7A1C33] px-4 py-2 text-sm font-medium text-white hover:bg-[#5E1426] disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-md bg-[#991B1B] px-4 py-2 text-sm font-semibold text-[#FDE047] hover:bg-[#7F1D1D] disabled:opacity-60 cursor-pointer"
             >
               <Upload className="h-4 w-4" />
               <span>{saving ? 'सेव्ह होत आहे...' : 'मूळ लोगो फाइल निवडा'}</span>

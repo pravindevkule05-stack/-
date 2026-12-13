@@ -36,15 +36,15 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
       aria-modal="true"
       aria-labelledby="wishlist-drawer-title"
     >
-      <div className="flex h-full w-full max-w-md flex-col border-l border-[#C8A24B]/40 bg-[#FAF9F6] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#E5E0D5] bg-[#0B0B0D] px-6 py-4 text-[#FAF9F6]">
+      <div className="flex h-full w-full max-w-md flex-col border-l-2 border-[#FACC15] bg-[#FFFBEB] shadow-2xl">
+        <div className="flex items-center justify-between border-b-2 border-[#FACC15] bg-[#7F1D1D] px-6 py-4 text-[#FFFBEB]">
           <div className="flex items-center gap-2.5">
-            <Heart className="h-5 w-5 text-[#E2C376]" />
+            <Heart className="h-5 w-5 text-[#FDE047]" />
             <div>
-              <h2 id="wishlist-drawer-title" className="font-display text-xl font-bold text-[#E2C376]">
+              <h2 id="wishlist-drawer-title" className="font-display text-xl font-bold text-[#FDE047]">
                 {t('पसंत केलेले कलेक्शन', 'Saved Wishlist')}
               </h2>
-              <p className="text-xs text-[#A9A295] tabular-nums">
+              <p className="text-xs text-[#FEF9C3] tabular-nums">
                 {savedProducts.length} {t('प्रॉडक्ट्स सेव्ह केले', 'saved items')}
               </p>
             </div>
@@ -139,7 +139,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
                             onClose();
                             onSelectProduct(product);
                           }}
-                          className="flex-1 rounded-md bg-[#0B0B0D] py-1.5 text-xs font-semibold text-[#E2C376] hover:bg-[#1E1E24] cursor-pointer"
+                          className="flex-1 rounded-md bg-[#0B0B0D] py-1.5 text-xs font-bold text-[#FDE047] hover:bg-[#1E1E24] cursor-pointer"
                         >
                           {t('माप निवडा', 'Select Size')}
                         </button>
@@ -147,7 +147,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
                           href={whatsappUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center justify-center gap-1 rounded-md bg-[#C8A24B] px-2.5 py-1.5 text-xs font-semibold text-[#0B0B0D] hover:bg-[#E2C376]"
+                          className="inline-flex items-center justify-center gap-1 rounded-md border border-[#0B0B0D] bg-[#FACC15] px-2.5 py-1.5 text-xs font-bold text-[#0B0B0D] hover:bg-[#FDE047]"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />
                           <span>WhatsApp</span>
