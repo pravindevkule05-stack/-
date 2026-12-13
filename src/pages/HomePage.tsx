@@ -1,0 +1,558 @@
+import React, {useState} from 'react';
+import {
+  ArrowRight,
+  Facebook,
+  Globe,
+  Heart,
+  Instagram,
+  MessageCircle,
+  Phone,
+  Play,
+  Plus,
+  Ruler,
+  ShieldCheck,
+  Sparkles,
+  Youtube,
+} from 'lucide-react';
+import {
+  ProductItem,
+  TrendyCategoryId,
+  getCategoryMeta,
+} from '../data/catalog';
+import {useLanguage} from '../context/LanguageContext';
+import {useSiteConfig} from '../context/SiteConfigContext';
+import {useCatalog} from '../context/CatalogContext';
+import {useAuth} from '../context/AuthContext';
+import {useWishlist} from '../context/WishlistContext';
+import {ProductVisual} from '../components/ProductVisual';
+import {PWAInstallButton} from '../components/PWAInstallButton';
+import {PageRoute} from '../components/Header';
+import heroBackdrop from '../assets/images/hero_trendy_luxury_1797118740708.jpg';
+
+interface HomePageProps {
+  onNavigate: (page: PageRoute) => void;
+  onSelectCategory: (cat: TrendyCategoryId | 'all') => void;
+  onSelectProduct: (product: ProductItem) => void;
+  onOpenSizeChart: () => void;
+  onOpenAddProduct: () => void;
+}
+
+export const HomePage: React.FC<HomePageProps> = ({
+  onNavigate,
+  onSelectCategory,
+  onSelectProduct,
+  onOpenSizeChart,
+  onOpenAddProduct,
+}) => {
+  const {lang, toggleLang, t} = useLanguage();
+  const {settings} = useSiteConfig();
+  const {products, priceList, resolveMediaUrl} = useCatalog();
+  const {isAdmin} = useAuth();
+  const {isWishlisted, toggleWishlist} = useWishlist();
+  const [bannerIdx, setBannerIdx] = useState(0);
+
+  const banners = settings.banners.length > 0 ? settings.banners : [];
+  const activeBanner = banners[bannerIdx % Math.max(1, banners.length)];
+  const activeBannerSrc = activeBanner?.imageUrl
+    ? resolveMediaUrl(activeBanner.imageUrl) || activeBanner.imageUrl
+    : heroBackdrop;
+
+  const blouseCategories = settings.categories.filter(
+    (cat) => cat.collectionGroup === 'blouse',
+  );
+  const parkarCategories = settings.categories.filter(
+    (cat) => cat.collectionGroup === 'parkar',
+  );
+
+  const featuredProducts = (products.filter((p) => p.featured).length > 0
+    ? products.filter((p) => p.featured)
+    : products
+  ).slice(0, 8);
+
+  return (
+    <div className="bg-[#FAF9F6] text-[#0B0B0D]">
+      {/* Luxury Obsidian Black & Gold Hero Banner */}
+      <section className="relative overflow-hidden bg-[#0B0B0D] text-[#FAF9F6]">
+        <img
+          src={activeBannerSrc || heroBackdrop}
+          alt={settings.brandName}
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 h-full w-full object-cover opacity-55"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0D]/95 via-[#0B0B0D]/75 to-[#0B0B0D]/40" />
+
+        <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E2C376]">
+              {settings.brandName} · {t('लक्झरी बुटीक', 'Luxury Boutique')}
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleLang}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#C8A24B]/45 bg-[#141418]/90 px-3 py-1.5 text-xs font-semibold text-[#E2C376] hover:border-[#E2C376] cursor-pointer"
+              >
+                <Globe className="h-3.5 w-3.5" />
+                <span>{lang === 'mr' ? 'English' : 'मराठी'}</span>
+              </button>
+              <PWAInstallButton variant="primary" />
+            </div>
+          </div>
+
+          <div className="mt-8 max-w-2xl">
+            <h1 className="font-display text-3xl font-bold leading-tight text-white sm:text-5xl">
+              {activeBanner
+                ? lang === 'mr'
+                  ? activeBanner.titleMr
+                  : activeBanner.titleEn
+                : lang === 'mr'
+                ? settings.heroTitleMr
+                : settings.heroTitleEn}
+            </h1>
+            <p className="mt-4 text-sm leading-relaxed text-[#D6D0C4] sm:text-base">
+              {activeBanner
+                ? lang === 'mr'
+                  ? activeBanner.subtitleMr
+                  : activeBanner.subtitleEn
+                : lang === 'mr'
+                ? settings.heroDescMr
+                : settings.heroDescEn}
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() =>
+                  onSelectCategory(activeBanner?.targetCategory || 'all')
+                }
+                className="inline-flex items-center gap-2 rounded-md bg-[#C8A24B] px-6 py-3 text-sm font-semibold text-[#0B0B0D] transition-colors hover:bg-[#E2C376] cursor-pointer"
+              >
+                <span>
+                  {activeBanner
+                    ? lang === 'mr'
+                      ? activeBanner.ctaLabelMr
+                      : activeBanner.ctaLabelEn
+                    : t('कलेक्शन पहा', 'Explore Collection')}
+                </span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenSizeChart}
+                className="inline-flex items-center gap-2 rounded-md border border-[#C8A24B]/50 bg-[#141418]/90 px-5 py-3 text-sm font-medium text-[#FAF9F6] hover:border-[#E2C376] cursor-pointer"
+              >
+                <Ruler className="h-4 w-4 text-[#C8A24B]" />
+                <span>{t('साईझ व माप तक्ता', 'Size & Measurements')}</span>
+              </button>
+
+              <a
+                href={`tel:+91${settings.contactPhone}`}
+                className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/5 px-5 py-3 text-sm font-medium text-[#FAF9F6] hover:border-[#C8A24B]"
+              >
+                <Phone className="h-4 w-4 text-[#E2C376]" />
+                <span>{t('थेट कॉल करा', 'Direct Call')}</span>
+              </a>
+            </div>
+          </div>
+
+          {banners.length > 1 && (
+            <div className="mt-8 flex flex-wrap gap-2">
+              {banners.map((b, idx) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => setBannerIdx(idx)}
+                  className={`rounded-md border px-3 py-1 text-xs font-medium cursor-pointer ${
+                    idx === bannerIdx % banners.length
+                      ? 'border-[#E2C376] bg-[#C8A24B] text-[#0B0B0D]'
+                      : 'border-white/20 bg-[#141418]/75 text-[#D6D0C4]'
+                  }`}
+                >
+                  {lang === 'mr' ? b.titleMr : b.titleEn}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* BLOUSE COLLECTION & PARKAR COLLECTION Showcase */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+        {/* BLOUSE COLLECTION */}
+        <div>
+          <div className="flex flex-col items-start justify-between gap-4 border-b border-[#E5E0D5] pb-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#9A7828]">
+                BLOUSE COLLECTION · {t('ब्लाऊज विशेष विभाग', 'Tailored & Couture Blouses')}
+              </p>
+              <h2 className="mt-1 font-display text-2xl font-bold text-[#0B0B0D] sm:text-3xl">
+                {t('ब्लाऊज कलेक्शन', 'Blouse Collection')}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onSelectCategory('all')}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9A7828] hover:text-[#0B0B0D] cursor-pointer"
+            >
+              <span>{t('सर्व प्रॉडक्ट्स पहा', 'View All Products')}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
+            {blouseCategories.map((cat) => {
+              const count = products.filter((p) => p.category === cat.id).length;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => onSelectCategory(cat.id)}
+                  className="group flex flex-col justify-between rounded-xl border border-[#E5E0D5] bg-white p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8A24B] hover:bg-[#0B0B0D] hover:text-[#FAF9F6] cursor-pointer"
+                >
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#9A7828] group-hover:text-[#E2C376]">
+                      {cat.labelEn}
+                    </p>
+                    <h3 className="mt-1 font-display text-base font-bold text-[#0B0B0D] group-hover:text-white">
+                      {cat.labelMr}
+                    </h3>
+                    <p className="mt-1.5 line-clamp-2 text-xs text-[#5E584D] group-hover:text-[#D6D0C4]">
+                      {lang === 'mr' ? cat.subtitleMr : cat.subtitleEn}
+                    </p>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between border-t border-[#E5E0D5] pt-2.5 text-xs font-medium text-[#5E584D] group-hover:border-white/15 group-hover:text-[#E2C376] tabular-nums">
+                    <span>
+                      {count} {t('डिझाइन्स', 'Items')}
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* PARKAR COLLECTION */}
+        <div>
+          <div className="flex flex-col items-start justify-between gap-4 border-b border-[#E5E0D5] pb-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#9A7828]">
+                PARKAR COLLECTION · {t('परकर विशेष विभाग', 'Saree Petticoats & Designer Parkar')}
+              </p>
+              <h2 className="mt-1 font-display text-2xl font-bold text-[#0B0B0D] sm:text-3xl">
+                {t('परकर कलेक्शन', 'Parkar Collection')}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenSizeChart}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9A7828] hover:text-[#0B0B0D] cursor-pointer"
+            >
+              <Ruler className="h-3.5 w-3.5" />
+              <span>{t('परकर माप तक्ता पहा', 'Parkar Measurement Chart')}</span>
+            </button>
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            {parkarCategories.map((cat) => {
+              const count = products.filter((p) => p.category === cat.id).length;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => onSelectCategory(cat.id)}
+                  className="group flex flex-col justify-between rounded-xl border border-[#E5E0D5] bg-white p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8A24B] hover:bg-[#0B0B0D] hover:text-[#FAF9F6] cursor-pointer"
+                >
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#9A7828] group-hover:text-[#E2C376]">
+                      {cat.labelEn}
+                    </p>
+                    <h3 className="mt-1 font-display text-base font-bold text-[#0B0B0D] group-hover:text-white">
+                      {cat.labelMr}
+                    </h3>
+                    <p className="mt-1.5 line-clamp-2 text-xs text-[#5E584D] group-hover:text-[#D6D0C4]">
+                      {lang === 'mr' ? cat.subtitleMr : cat.subtitleEn}
+                    </p>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between border-t border-[#E5E0D5] pt-2.5 text-xs font-medium text-[#5E584D] group-hover:border-white/15 group-hover:text-[#E2C376] tabular-nums">
+                    <span>
+                      {count} {t('डिझाइन्स', 'Items')}
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Admin-Uploaded Products Showcase (Strict Zero Sample Photos) */}
+      <section className="border-y border-[#E5E0D5] bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#9A7828]">
+                {t('मूळ बुटीक फोटोज', 'Original Studio Uploads')}
+              </p>
+              <h2 className="mt-1 font-display text-2xl font-bold text-[#0B0B0D] sm:text-3xl">
+                {t('ताजे व खास कलेक्शन', 'Featured Boutique Pieces')}
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5">
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={onOpenAddProduct}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#0B0B0D] px-4 py-2 text-xs font-semibold text-[#E2C376] hover:bg-[#1E1E24] cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>{t('नवीन प्रॉडक्ट अपलोड करा', 'Upload Product')}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => onSelectCategory('all')}
+                className="rounded-md border border-[#E5E0D5] bg-[#FAF9F6] px-4 py-2 text-xs font-semibold text-[#0B0B0D] hover:border-[#C8A24B] cursor-pointer"
+              >
+                {t('संपूर्ण कॅटलॉग पहा', 'Browse Full Shop')}
+              </button>
+            </div>
+          </div>
+
+          {featuredProducts.length === 0 ? (
+            <div className="mt-8 rounded-xl border border-[#C8A24B]/35 bg-[#FAF9F6] p-8 text-center">
+              <Sparkles className="mx-auto h-8 w-8 text-[#C8A24B]" />
+              <h3 className="mt-3 font-display text-xl font-bold text-[#0B0B0D]">
+                {t(
+                  'येथे फक्त अ‍ॅडमिनने अपलोड केलेले मूळ फोटो व व्हिडिओ दिसतील',
+                  'Only Original Boutique Photos & Videos Uploaded by Admin',
+                )}
+              </h3>
+              <p className="mx-auto mt-1.5 max-w-xl text-xs leading-relaxed text-[#5E584D] sm:text-sm">
+                {t(
+                  'सध्या कोणतेही नमुना फोटो दाखवले जात नाहीत. अधिकृत अ‍ॅडमिन खात्यातून लॉगिन करून तुमचे स्वतःचे ब्लाऊज व परकरचे फोटो आणि व्हिडिओ अपलोड करा.',
+                  'No stock sample photos are shown. Sign in as Admin to upload your own original blouse and parkar photos & videos.',
+                )}
+              </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-3">
+                {isAdmin ? (
+                  <button
+                    type="button"
+                    onClick={onOpenAddProduct}
+                    className="inline-flex items-center gap-2 rounded-md bg-[#0B0B0D] px-5 py-2.5 text-xs font-semibold text-[#E2C376] cursor-pointer"
+                  >
+                    <Plus className="h-4 w-4" />
+                    <span>{t('पहिला मूळ फोटो अपलोड करा', 'Upload First Product')}</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('pricelist')}
+                    className="inline-flex items-center gap-2 rounded-md bg-[#0B0B0D] px-5 py-2.5 text-xs font-semibold text-[#E2C376] cursor-pointer"
+                  >
+                    <span>{t('दरपत्रक व साईझ तक्ता पहा', 'View Price List & Sizes')}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {featuredProducts.map((product) => {
+                const cat = getCategoryMeta(product.category, settings.categories);
+                const wished = isWishlisted(product.id);
+                const whatsappUrl = `https://wa.me/91${settings.whatsappNumber}?text=${encodeURIComponent(
+                  `नमस्कार ${settings.brandName}, मला "${product.nameMr}" (${cat.labelMr}) किंमत ₹${product.discountPrice} बद्दल ऑर्डर करायची आहे.`,
+                )}`;
+                return (
+                  <article
+                    key={product.id}
+                    className="flex flex-col overflow-hidden rounded-xl border border-[#E5E0D5] bg-[#FAF9F6] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8A24B]"
+                  >
+                    <div className="relative aspect-[4/4] w-full overflow-hidden bg-[#141418]">
+                      <button
+                        type="button"
+                        onClick={() => onSelectProduct(product)}
+                        className="h-full w-full text-left cursor-pointer"
+                      >
+                        <ProductVisual product={product} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => toggleWishlist(product.id)}
+                        className="absolute top-2.5 left-2.5 rounded-full bg-[#0B0B0D]/80 p-2 text-[#E2C376] hover:bg-[#0B0B0D] cursor-pointer"
+                        aria-label={t('विशलिस्टमध्ये जतन करा', 'Save to wishlist')}
+                      >
+                        <Heart className={`h-4 w-4 ${wished ? 'fill-[#C8A24B] text-[#C8A24B]' : ''}`} />
+                      </button>
+                    </div>
+                    <div className="flex flex-1 flex-col justify-between p-4">
+                      <div>
+                        <p className="text-[11px] font-medium text-[#9A7828]">
+                          {lang === 'mr' ? cat.labelMr : cat.labelEn} ·{' '}
+                          {product.stock > 0
+                            ? t('उपलब्ध', 'In Stock')
+                            : t('स्टॉक संपला', 'Out of Stock')}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => onSelectProduct(product)}
+                          className="mt-1 text-left font-display text-base font-bold text-[#0B0B0D] hover:text-[#9A7828] cursor-pointer"
+                        >
+                          {lang === 'mr' ? product.nameMr : product.nameEn || product.nameMr}
+                        </button>
+                        <div className="mt-2 flex items-baseline gap-2 tabular-nums">
+                          <span className="text-lg font-bold text-[#0B0B0D]">
+                            ₹{product.discountPrice}
+                          </span>
+                          {product.price > product.discountPrice && (
+                            <span className="text-xs text-[#5E584D] line-through">
+                              ₹{product.price}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="mt-4 grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => onSelectProduct(product)}
+                          className="rounded-md bg-[#0B0B0D] py-2 text-xs font-semibold text-[#E2C376] hover:bg-[#1E1E24] cursor-pointer"
+                        >
+                          {t('माप व तपशील', 'Select Size')}
+                        </button>
+                        <a
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center justify-center gap-1 rounded-md bg-[#C8A24B] py-2 text-xs font-semibold text-[#0B0B0D] hover:bg-[#E2C376]"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          <span>WhatsApp</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Social Media & Price List Strip */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="rounded-xl border border-[#C8A24B]/35 bg-[#0B0B0D] p-6 text-[#FAF9F6] lg:col-span-7">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#C8A24B]">
+                  {t('सोशल मीडिया व रिल्स', 'YouTube · Instagram · Facebook')}
+                </p>
+                <h3 className="mt-1 font-display text-2xl font-bold text-white">
+                  {t('नवीन कलेक्शन व्हिडिओ व बुटीक शोकेस', 'Watch Studio Reels & Collection Videos')}
+                </h3>
+              </div>
+              <Play className="h-6 w-6 text-[#E2C376]" />
+            </div>
+
+            <p className="mt-2 text-xs leading-relaxed text-[#D6D0C4]">
+              {t(
+                'आमचे नवीन ब्लाऊज डिझाइन्स, परकर कलेक्शन आणि फिटिंग टिप्स थेट सोशल मीडियावर पहा.',
+                'Follow our studio on YouTube, Instagram, and Facebook for fresh arrivals and bespoke stitching showcases.',
+              )}
+            </p>
+
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              {settings.social.youtubeChannelUrl && (
+                <a
+                  href={settings.social.youtubeChannelUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#C8A24B] px-4 py-2 text-xs font-semibold text-[#0B0B0D] hover:bg-[#E2C376]"
+                >
+                  <Youtube className="h-4 w-4" />
+                  <span>YouTube</span>
+                </a>
+              )}
+              {settings.social.instagramUrl && (
+                <a
+                  href={settings.social.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md border border-[#C8A24B]/45 bg-[#141418] px-4 py-2 text-xs font-semibold text-[#E2C376]"
+                >
+                  <Instagram className="h-4 w-4" />
+                  <span>Instagram</span>
+                </a>
+              )}
+              {settings.social.facebookUrl && (
+                <a
+                  href={settings.social.facebookUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md border border-[#C8A24B]/45 bg-[#141418] px-4 py-2 text-xs font-semibold text-[#E2C376]"
+                >
+                  <Facebook className="h-4 w-4" />
+                  <span>Facebook</span>
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => onNavigate('galleries')}
+                className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-4 py-2 text-xs font-medium text-white hover:border-[#C8A24B] cursor-pointer"
+              >
+                <span>{t('गॅलरी व व्हिडिओ पहा', 'Open Galleries')}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-xl border border-[#E5E0D5] bg-white p-6 lg:col-span-5">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#9A7828]">
+                <ShieldCheck className="h-4 w-4 text-[#C8A24B]" />
+                <span>{t('दरपत्रक व अचूक मापे', 'Editable Rate Card & Measurements')}</span>
+              </div>
+              <h3 className="mt-1.5 font-display text-2xl font-bold text-[#0B0B0D]">
+                {t('स्पष्ट दरपत्रक आणि XS–XXL मापे', 'Transparent Price List & Custom Fit')}
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-[#5E584D]">
+                {priceList.length > 0
+                  ? t(
+                      `सध्या दरपत्रकात ${priceList.length} दर उपलब्ध आहेत. सर्व ब्लाऊज व परकर डिझाइन्सचे दर पहा.`,
+                      `${priceList.length} active rate entries across blouses and parkar collections.`,
+                    )
+                  : t(
+                      'साधे, कटोरी, प्रिन्सेस कट, डिझायनर, कॉटन, रेडीमेड व कस्टम ब्लाऊज आणि परकर यांचे दर व माप मार्गदर्शक पहा.',
+                      'Check stitching & boutique rates along with complete 8-point Blouse and 5-point Parkar measurement charts.',
+                    )}
+              </p>
+            </div>
+
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onClick={() => onNavigate('pricelist')}
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#0B0B0D] px-4 py-2.5 text-xs font-semibold text-[#E2C376] hover:bg-[#1E1E24] cursor-pointer"
+              >
+                <span>{t('दरपत्रक उघडा', 'Open Price List')}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={onOpenSizeChart}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E0D5] bg-[#FAF9F6] px-4 py-2.5 text-xs font-semibold text-[#0B0B0D] hover:border-[#C8A24B] cursor-pointer"
+              >
+                <Ruler className="h-3.5 w-3.5 text-[#C8A24B]" />
+                <span>{t('माप तक्ता', 'Size Chart')}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};

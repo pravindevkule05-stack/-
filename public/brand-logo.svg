@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="लकीता ब्लाउज टेलर्स">
+  <rect width="512" height="512" rx="96" fill="#FCFBF9"/>
+  <rect x="24" y="24" width="464" height="464" rx="76" fill="none" stroke="#7A1C33" stroke-width="6"/>
+  <rect x="38" y="38" width="436" height="436" rx="64" fill="none" stroke="#B58938" stroke-width="2.5"/>
+  <!-- Stylized Needle & Thread Crest -->
+  <g transform="translate(256, 178)">
+    <circle cx="0" cy="0" r="68" fill="#7A1C33"/>
+    <circle cx="0" cy="0" r="56" fill="none" stroke="#E5C88B" stroke-width="2"/>
+    <!-- Elegant Golden Monogram & Tailor Needle Motif -->
+    <path d="M-24 22 C-24 -16, 24 -28, 24 8 C24 32, -8 34, -8 18" fill="none" stroke="#FCFBF9" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M-26 -24 L26 24" stroke="#E5C88B" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="-27" cy="-25" r="4" fill="#FCFBF9"/>
+    <text x="0" y="14" text-anchor="middle" font-family="serif" font-size="44" font-weight="700" fill="#FCFBF9">ल</text>
+  </g>
+  <!-- Devanagari Brand Title -->
+  <text x="256" y="308" text-anchor="middle" font-family="'Noto Serif Devanagari', Georgia, serif" font-size="40" font-weight="700" fill="#7A1C33">लकीता</text>
+  <text x="256" y="360" text-anchor="middle" font-family="'Noto Sans Devanagari', sans-serif" font-size="30" font-weight="600" fill="#1A1517">ब्लाउज टेलर्स</text>
+  <line x1="126" y1="386" x2="386" y2="386" stroke="#B58938" stroke-width="2"/>
+  <text x="256" y="422" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="600" letter-spacing="2" fill="#5E5256">9325577008</text>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "name": "लकीता ब्लाउज टेलर्स",
+  "description": "साधे ब्लाउज अर्जंट शिवून मिळेल व रेडिमेड ब्लाउज मिळेल. संपर्क: 9325577008",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
